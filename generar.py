@@ -1,4 +1,4 @@
-# Genera index.html (web pública: inglés por defecto, selector EN/ES/FR) a partir de textos.py y estilo.css.
+# Genera cv.html (CV en una página: inglés por defecto, selector EN/ES/FR) a partir de textos.py y estilo.css.
 # Si existe telefono.txt (no se sube a git), genera también privado.html, con el teléfono, para los PDF que se envían a mano.
 import os
 from textos import T,WEB
@@ -62,12 +62,13 @@ b.onclick=()=>{ver(l);document.querySelector('.doc:not([hidden]) .langs [lang='+
 /*pdf*/d.querySelector('.contact').append(n)}
 const q=new URLSearchParams(location.search).get('l');ver(N[q]?q:'en')'''
 SITIO='https://g2004goitia-collab.github.io/portfolio/'
+CV=SITIO+'cv.html'
 OG=f'''<meta name="description" content="{T['en']['lead']}">
-<link rel="canonical" href="{SITIO}">
+<link rel="canonical" href="{CV}">
 <meta property="og:type" content="profile">
 <meta property="og:title" content="Guillermo Goitia Angoña">
 <meta property="og:description" content="{T['en']['lead']}">
-<meta property="og:url" content="{SITIO}">
+<meta property="og:url" content="{CV}">
 <meta property="og:image" content="{SITIO}portada.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%23f4500f' stroke-width='8' stroke-dasharray='5.76 2.88'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='%23f4500f' stroke-width='5'/%3E%3C/svg%3E">
@@ -92,7 +93,7 @@ def pagina(tel,publica): return f'''<!DOCTYPE html>
 </body>
 </html>
 '''
-open('index.html','w').write(pagina('',True))
+open('cv.html','w').write(pagina('',True))
 if os.path.exists('telefono.txt'):
     n=open('telefono.txt').read().strip()
     open('privado.html','w').write(pagina(f' <a href="tel:{n.replace(" ","")}">{n}</a>',False))

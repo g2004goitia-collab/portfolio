@@ -1,6 +1,8 @@
 # Guillermo Goitia Angoña, CV
 
-One-page CV in English, Spanish and French. The cover is a 3D render of an exploded mechanical assembly, and each numbered part links to a section.
+Portfolio and CV in English, Spanish and French.
+
+The home page is a mechanical assembly in live 3D: it comes apart on load, each part leads to a section, and it goes back together at the end. Three sections include something to try: a drawing that is read field by field, a spaced review curve (FSRS-5) and a beam with a moving load. A one-page CV is available [on screen](https://g2004goitia-collab.github.io/portfolio/cv.html) and in PDF.
 
 | Language | PDF |
 | --- | --- |
@@ -14,10 +16,18 @@ Website: https://g2004goitia-collab.github.io/portfolio/ · [LinkedIn](https://w
 
 | File | Purpose |
 | --- | --- |
-| `textos.py` | CV content in the three languages |
-| `estilo.css` | Screen, mobile and A4 print styles |
-| `generar.py` | Builds `index.html` from the two files above |
-| `hacer-pdf.sh` | Rebuilds the page and the three PDFs (needs Google Chrome and `pdfinfo`) |
-| `portada.jpg` | Preview image for shared links |
+| `textos.py`, `textos_web.py` | Content in the three languages |
+| `generar_web.py` | Builds `index.html`, the home page |
+| `web/escena.js` | 3D scene (three.js): materials, studio lighting, camera positions |
+| `web/pagina.js` | Languages, the three demos, and the link between scroll and scene |
+| `web/portada.css` | Home page styles |
+| `web/conjunto.glb`, `web/ao.webp` | Model of the parts and its baked ambient occlusion |
+| `js/` | Bundled scripts, built with `npm run build` in `web/` |
+| `generar.py`, `estilo.css` | Build `cv.html`, the one-page CV |
+| `hacer-pdf.sh` | Rebuilds the pages and the three PDFs (needs Google Chrome and `pdfinfo`) |
+| `servir.sh` | Rebuilds everything and serves it at `localhost:3300` |
 | `render/piezas.py` | CAD model of the parts (build123d), exported to STL |
-| `render/escena.py` | Studio scene and final render (Blender, Cycles) |
+| `render/glb.py` | STL to GLB with baked ambient occlusion (Blender) |
+| `render/escena.py` | Studio scene and still render (Blender, Cycles) |
+
+Without WebGL, or with JavaScript turned off, the home page shows the still render instead of the live scene.

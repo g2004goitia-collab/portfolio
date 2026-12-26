@@ -1,0 +1,1 @@
+{"name":"portfolio-web","private":true,"type":"module","scripts":{"build":"esbuild pagina.js escena.js --bundle --minify --format=esm --splitting --outdir=../js --legal-comments=eof"},"devDependencies":{"esbuild":"0.28.2","three":"0.188.0"}}

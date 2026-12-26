@@ -1,9 +1,9 @@
-"""Piezas del despiece del CV (build123d). Eje del conjunto = Z local; salida STL por material."""
+"""Piezas del despiece del CV (build123d). Eje del conjunto = Z local; salida STL por material (OUT, TOL y ANG por variable de entorno)."""
 from build123d import *
 from math import *
 import os
 OUT=os.environ.get('OUT','stl'); os.makedirs(OUT,exist_ok=True)
-def save(n,s): export_stl(s,f'{OUT}/{n}.stl',tolerance=.02,angular_tolerance=.06); print(n,round(s.volume),flush=True)
+def save(n,s): export_stl(s,f'{OUT}/{n}.stl',tolerance=float(os.environ.get('TOL',.02)),angular_tolerance=float(os.environ.get('ANG',.06))); print(n,round(s.volume),flush=True)
 def lathe(p):  # perfil [(r,z)...] cerrado, girado sobre Z
     return revolve(make_face(Polyline(*[(r,0,z) for r,z in p],close=True)),Axis.Z)
 def cyl(r,h,z=0): return Pos(0,0,z)*Cylinder(r,h,align=(Align.CENTER,Align.CENTER,Align.MIN))
