@@ -1,0 +1,81 @@
+# Textos del CV en los tres idiomas. Sin primera persona. Tras editar: python3 generar.py
+WEB=('https://www.linkedin.com/in/guillermo-goitia-ango%C3%B1a-659589122/','linkedin.com/in/guillermo-goitia-angoña-659589122')
+T={}
+T['en']=dict(
+ titulo='Guillermo Goitia Angoña, CV',
+ rol=['Aerospace Engineering student.','New Project Development at Onistek.'], ciudad='Madrid, Spain',
+ alt='Exploded mechanical assembly: orange gear, ball bearing, bladed wheel, splined shaft and nut',
+ sec=['Experience','Projects','Education','Skills','Languages'],
+ lead='Aerospace Engineering degree in progress and self-taught software skills, applied to the manufacture of mechanical parts: drawing reading, quoting and process automation.',
+ oni=('Bizkaia, Jan 2026 – present','New Project Development. Mechanical parts made to drawing.',[
+  ('Internal platform development','Single system for customers, quotes, orders, deadlines, invoicing and payments, synchronised with the ERP (Business Central). In daily use.'),
+  ('AI drawing reader','Extraction of material, dimensions, tolerances and treatments from PDF, with missing data flagged and human review before any price request.'),
+  ('Automation with agents','Email triage, logging of requests for quotation, TicketBAI invoices and alerts on deliveries at risk.'),
+  ('Quoting and new business','Requests for quotation and technical sheets from customer drawings. Business development support in Spain and Europe.')]),
+ usa=('Internship, Jun – Jul 2025','Ermua (Bizkaia). First contact with industrial production processes.'),
+ sf=('2026 – present','University study platform with AI agents, built by a team of two',[
+  ('Study material','Course documents read, sorted by syllabus and turned into notes and worked solutions.'),
+  ('Private tutor (LITS)','Conversational agent with access to the syllabus, tasks and progress of each student.'),
+  ('Planning','Calendar, day-by-day task list and automatic study routines.'),
+  ('Handwritten notebook','Synchronised notes where the tutor can also write by hand on the page.')],
+  'Supabase (PostgreSQL, pgvector), Edge Functions and Python agents.'),
+ ve=('November 2026','Técnicas Reunidas challenge, team of five','Conversion of PDF drawings of process equipment into IFC4 3D models, with every value linked to its place on the drawing: 18 of 20 drawings converted. Work focused on the rule-based data extractor and the web dashboard.'),
+ tab='Web app for guitar tablature with automatic note detection.',
+ exp='Public Claude Code skill that turns technical theory into an explained version, with figures and interactive labs.',
+ edu=[("Bachelor’s Degree in Aerospace Engineering",'Universidad Alfonso X el Sabio, 2023 – present'),('French Baccalauréat','Lycée Français de Bilbao, ages 6 to 18')],
+ aero=('Aerospace engineering',[('Structures','Elasticity and strength of materials: beams, frames, bending and torsion'),('Aeronautical materials','Alloys, composites, heat treatment and corrosion'),('Thermodynamics and fluids','Cycles, heat transfer and fluid mechanics'),('Mechanics','Kinematics, dynamics and rigid bodies'),('Testing','Strain gauges in tension and bending'),('Design','CATIA, parametric FreeCAD, standardised drawings, STEP and IFC')]),
+ soft=('Software and AI','self-taught',[('Programming','Python (NumPy), JavaScript, SQL, Supabase (PostgreSQL), Next.js, FastAPI, Databricks'),('AI and automation','Claude Code, agents, structured document extraction, MCP, n8n'),('Tools','Git and GitHub, Linux, Microsoft 365')]),
+ lang=[('Spanish','Native'),('French','DALF C1, 2022'),('English','B2 First, 2021')], esc='Level {} on the A1 to C2 scale',
+ bal=('Club basketball','Club Loyola Indautxu, 2018 – 2022.'))
+T['es']=dict(
+ titulo='Guillermo Goitia Angoña, CV',
+ rol=['Estudiante de Ingeniería Aeroespacial.','Nuevos Proyectos en Onistek.'], ciudad='Madrid',
+ alt='Conjunto mecánico explosionado: engranaje naranja, rodamiento de bolas, rodete de álabes, eje estriado y tuerca',
+ sec=['Experiencia','Proyectos','Formación','Competencias','Idiomas'],
+ lead='Ingeniería Aeroespacial en curso y formación autodidacta en software, aplicadas a la fabricación de piezas mecánicas: lectura de planos, cotización y automatización de procesos.',
+ oni=('Bizkaia, enero de 2026 – actualidad','Desarrollo de Nuevos Proyectos. Piezas mecánicas bajo plano.',[
+  ('Desarrollo de plataforma interna','Sistema único para clientes, ofertas, pedidos, plazos, facturación y cobros, sincronizado con el ERP (Business Central). En uso diario.'),
+  ('Lector de planos con IA','Extracción de material, cotas, tolerancias y tratamientos desde PDF, con aviso de datos ausentes y revisión humana antes de pedir precio.'),
+  ('Automatización con agentes','Clasificación del correo, registro de peticiones de oferta, facturas TicketBAI y avisos de entregas en riesgo.'),
+  ('Cotización y captación','Peticiones de oferta y fichas técnicas a partir de planos de cliente. Apoyo a la captación en España y Europa.')]),
+ usa=('Prácticas, junio – julio de 2025','Ermua (Bizkaia). Primer contacto con procesos de producción industrial.'),
+ sf=('2026 – actualidad','Plataforma de estudio universitario con agentes de IA, desarrollada en equipo de dos',[
+  ('Material de estudio','Lectura de los documentos de clase, orden según la guía docente, apuntes y ejercicios resueltos.'),
+  ('Profesor particular (LITS)','Agente conversacional con acceso al temario, las tareas y el progreso de cada estudiante.'),
+  ('Planificación','Calendario, tareas por días y rutinas de estudio automáticas.'),
+  ('Bloc manuscrito','Apuntes sincronizados, donde el agente también puede escribir a mano sobre la hoja.')],
+  'Supabase (PostgreSQL, pgvector), Edge Functions y agentes en Python.'),
+ ve=('Noviembre de 2026','Reto de Técnicas Reunidas, en un equipo de cinco personas','Conversión de planos PDF de equipos de proceso en modelos 3D IFC4, con cada dato enlazado a su lugar en el plano: 18 de 20 planos convertidos. Trabajo centrado en el extractor por reglas y el panel web.'),
+ tab='Aplicación web de tablaturas de guitarra con detección automática de notas.',
+ exp='Skill pública para Claude Code que convierte teoría técnica en versión explicada, con figuras y laboratorios.',
+ edu=[('Grado en Ingeniería Aeroespacial','Universidad Alfonso X el Sabio, 2023 – actualidad'),('Baccalauréat','Liceo Francés de Bilbao, de los 6 a los 18 años')],
+ aero=('Ingeniería aeroespacial',[('Estructuras','Elasticidad y resistencia de materiales: vigas, pórticos, flexión y torsión'),('Materiales aeronáuticos','Aleaciones, compuestos, tratamientos térmicos y corrosión'),('Termodinámica y fluidos','Ciclos, transmisión de calor y mecánica de fluidos'),('Mecánica','Cinemática y dinámica, sólido rígido'),('Ensayos','Extensometría en tracción y flexión'),('Diseño','CATIA, FreeCAD paramétrico, planos normalizados, STEP e IFC')]),
+ soft=('Software e IA','autodidacta',[('Programación','Python (NumPy), JavaScript, SQL, Supabase (PostgreSQL), Next.js, FastAPI, Databricks'),('IA y automatización','Claude Code, agentes, extracción estructurada de documentos, MCP, n8n'),('Entorno','Git y GitHub, Linux, Microsoft 365')]),
+ lang=[('Español','Nativo'),('Francés','DALF C1, 2022'),('Inglés','B2 First, 2021')], esc='Nivel {} en la escala de A1 a C2',
+ bal=('Baloncesto federado','Club Loyola Indautxu, 2018 – 2022.'))
+T['fr']=dict(
+ titulo='Guillermo Goitia Angoña, CV',
+ rol=['Études d’ingénierie aérospatiale.','Nouveaux projets chez Onistek.'], ciudad='Madrid, Espagne',
+ alt='Ensemble mécanique éclaté : engrenage orange, roulement à billes, roue à aubes, arbre cannelé et écrou',
+ sec=['Expérience','Projets','Formation','Compétences','Langues'],
+ lead='Cursus d’ingénierie aérospatiale en cours et formation autodidacte en logiciel, appliqués à la fabrication de pièces mécaniques : lecture de plans, chiffrage et automatisation des processus.',
+ oni=('Biscaye, janvier 2026 – aujourd’hui','Développement de nouveaux projets. Pièces mécaniques sur plan.',[
+  ('Développement d’une plateforme interne','Système unique pour clients, offres, commandes, délais, factures et paiements, synchronisé avec l’ERP (Business Central). Utilisé au quotidien.'),
+  ('Lecteur de plans par IA','Extraction des matériaux, cotes, tolérances et traitements depuis un PDF, avec signalement des données manquantes et contrôle humain avant toute demande de prix.'),
+  ('Automatisation par agents','Tri des e-mails, enregistrement des demandes de prix, factures TicketBAI et alertes sur les livraisons à risque.'),
+  ('Chiffrage et prospection','Demandes de prix et fiches techniques à partir des plans des clients. Appui à la prospection en Espagne et en Europe.')]),
+ usa=('Stage, juin – juillet 2025','Ermua (Biscaye). Premier contact avec les procédés de production industrielle.'),
+ sf=('2026 – aujourd’hui','Plateforme d’étude universitaire avec agents d’IA, développée à deux',[
+  ('Supports d’étude','Lecture des documents de cours, classement selon le programme, fiches et exercices corrigés.'),
+  ('Professeur particulier (LITS)','Agent conversationnel ayant accès au programme, aux tâches et à la progression.'),
+  ('Planification','Calendrier, tâches par jour et routines d’étude automatiques.'),
+  ('Bloc-notes manuscrit','Notes synchronisées, où l’agent peut aussi écrire à la main sur la page.')],
+  'Supabase (PostgreSQL, pgvector), Edge Functions et agents Python.'),
+ ve=('Novembre 2026','Défi de Técnicas Reunidas, équipe de cinq personnes','Conversion de plans PDF d’équipements de procédé en modèles 3D IFC4, chaque donnée étant reliée à son emplacement sur le plan : 18 plans convertis sur 20. Travail centré sur l’extracteur de données par règles et le tableau de bord web.'),
+ tab='Application web de tablatures de guitare avec détection automatique des notes.',
+ exp='Skill publique pour Claude Code qui transforme un cours technique en version expliquée, avec figures et laboratoires interactifs.',
+ edu=[('Grado en ingénierie aérospatiale','Universidad Alfonso X el Sabio, 2023 – aujourd’hui'),('Baccalauréat français','Lycée français de Bilbao, de 6 à 18 ans')],
+ aero=('Ingénierie aérospatiale',[('Structures','Élasticité et résistance des matériaux : poutres, portiques, flexion et torsion'),('Matériaux aéronautiques','Alliages, composites, traitements thermiques et corrosion'),('Thermodynamique et fluides','Cycles, transferts de chaleur et mécanique des fluides'),('Mécanique','Cinématique, dynamique et solide rigide'),('Essais','Extensométrie en traction et en flexion'),('Conception','CATIA, FreeCAD paramétrique, plans normalisés, STEP et IFC')]),
+ soft=('Logiciel et IA','autodidacte',[('Programmation','Python (NumPy), JavaScript, SQL, Supabase (PostgreSQL), Next.js, FastAPI, Databricks'),('IA et automatisation','Claude Code, agents, extraction structurée de documents, MCP, n8n'),('Outils','Git et GitHub, Linux, Microsoft 365')]),
+ lang=[('Espagnol','Langue maternelle'),('Français','DALF C1, 2022'),('Anglais','B2 First, 2021')], esc='Niveau {} sur l’échelle de A1 à C2',
+ bal=('Basket-ball en club','Club Loyola Indautxu, 2018 – 2022.'))
