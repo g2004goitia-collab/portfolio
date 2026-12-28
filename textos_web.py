@@ -1,11 +1,13 @@
 # Textos propios de la portada en 3D (los del CV están en textos.py). Sin primera persona.
 W={}
 W['en']=dict(
+ fj='Visit the website',
+ fa=['Theory','Exercises','Exams','Notes','Solutions'],fb=['Stress','Bending','Torsion'],fc='Unit',fd=['Why does a wing stall?','As the angle grows, the air separates from the upper surface and the lift drops.'],fe=['M','T','W','T','F'],ff=['Theory','Exercises','Review','Mock','Exam'],
+ fg='Example made for this page with the four functions of StudyFlow.',fh='StudyFlow: scattered documents sorted by unit, the tutor answering a question, the study week and a handwritten correction',fi='lift',
  pz=['Parts from the Onistek catalogue: gears, flange, wedge, threaded plug and brass fitting','Parts from the Onistek catalogue. They can be picked up and dragged.'],
  rt=['Design','Raw material','Tool setting','Machining','Optical inspection','Storage'],rta='Manufacturing route at USA Group',rtp='From the drawing to the warehouse. Photos: USA Group.',
  vl=['Drawing of a vessel that lifts into a 3D model','Example vessel: the drawing lifts into a model and each value stays attached to its place. It can be turned.'],
  gt=['Guitar tablature moving over six strings','The strings can be played.'],et='Page made with explica-tema: Hooke’s law in three layers, with an interactive lab',
- li=['Main entrance of the Lycée Français de Bilbao','Photo:'],
  cv='CV in PDF',mail='Email',idioma='Language',indice='Parts',
  h=['Experience','Projects','Education','Skills','Languages','Contact'],
  s1='Onistek',s1m='New Project Development, Jan 2026 – present',
@@ -13,16 +15,16 @@ W['en']=dict(
  d1='Reading a drawing',d1p='How the drawing reader works, shown with the orange gear on this page.',d1b='Read the drawing',d1r='Read again',
  f=['Teeth','Module','Helix angle','Outside diameter','Bore','Keyway','Face width','Holes','Material'],f9='Not on the drawing. To ask before quoting.',dalt='Drawing of the gear: front view and section with dimensions',
  s2='StudyFlow',s2m='University study platform with AI agents, built by a team of two. 2026 – present',
- d2='Spaced review',d2p='The next review falls just before the answer fades. Each reply moves the date.',b2=['Forgotten','Remembered','Easy'],r2='Next review in',dia='day',dias='days',reini='Start over',ej2='Chance of remembering',d2n='FSRS-5 algorithm, the one used in StudyFlow, with its default parameters.',dalt2='Forgetting curve with each review',
  otros='Other projects',
- d3='Load on a beam',d3p='Steel bar, 20 mm wide and 40 mm deep, on two supports 1 m apart, with a load of 1 kN. The load can be moved.',r3=['Maximum moment','Maximum stress','Deflection under the load','Strain at mid-span'],d3a='Position of the load',dalt3='Beam with its deflection and its bending moment diagram',mto='Bending moment',
  s5p='The whole page is available in all three.',c='Contact')
 W['es']=dict(
+ fj='Ver la web',
+ fa=['Teoría','Ejercicios','Exámenes','Apuntes','Soluciones'],fb=['Esfuerzos','Flexión','Torsión'],fc='Tema',fd=['¿Por qué entra en pérdida un ala?','Al subir el ángulo, el aire se despega de la cara superior y la sustentación cae.'],fe=['L','M','X','J','V'],ff=['Teoría','Ejercicios','Repaso','Simulacro','Examen'],
+ fg='Ejemplo hecho para esta página con las cuatro funciones de StudyFlow.',fh='StudyFlow: documentos sueltos que se ordenan por temas, el tutor que responde a una duda, la semana de estudio y una corrección a mano',fi='sustentación',
  pz=['Piezas del catálogo de Onistek: engranajes, brida, cuña, tapón roscado y racor de latón','Piezas del catálogo de Onistek. Se pueden coger y arrastrar.'],
  rt=['Diseño','Materia prima','Reglaje de útiles','Mecanizado','Inspección óptica','Almacén'],rta='Ruta de fabricación en USA Group',rtp='Del plano al almacén. Fotos: USA Group.',
  vl=['Plano de un depósito que se levanta hasta ser un modelo 3D','Depósito de ejemplo: el plano se levanta hasta ser un modelo y cada dato sigue unido a su sitio. Se puede girar.'],
  gt=['Tablatura de guitarra que avanza sobre seis cuerdas','Las cuerdas se pueden tocar.'],et='Página hecha con explica-tema: la ley de Hooke en tres capas, con un laboratorio interactivo',
- li=['Entrada principal del Liceo Francés de Bilbao','Foto:'],
  cv='CV en PDF',mail='Correo',idioma='Idioma',indice='Piezas',
  h=['Experiencia','Proyectos','Formación','Competencias','Idiomas','Contacto'],
  s1='Onistek',s1m='Desarrollo de Nuevos Proyectos, enero de 2026 – actualidad',
@@ -30,16 +32,16 @@ W['es']=dict(
  d1='Lectura de un plano',d1p='Cómo trabaja el lector de planos, con el engranaje naranja de esta página.',d1b='Leer el plano',d1r='Leer otra vez',
  f=['Dientes','Módulo','Ángulo de hélice','Diámetro exterior','Agujero','Chavetero','Ancho','Taladros','Material'],f9='No está en el plano. Hay que pedirlo antes de cotizar.',dalt='Plano del engranaje: vista frontal y sección acotadas',
  s2='StudyFlow',s2m='Plataforma de estudio universitario con agentes de IA, desarrollada en equipo de dos. 2026 – actualidad',
- d2='Repaso espaciado',d2p='El siguiente repaso cae justo antes de olvidar la respuesta. Cada contestación mueve la fecha.',b2=['Olvidado','Recordado','Fácil'],r2='Siguiente repaso en',dia='día',dias='días',reini='Empezar de nuevo',ej2='Probabilidad de recordar',d2n='Algoritmo FSRS-5, el que usa StudyFlow, con sus parámetros por defecto.',dalt2='Curva del olvido con cada repaso',
  otros='Otros proyectos',
- d3='Carga sobre una viga',d3p='Barra de acero de 20 mm de ancho y 40 mm de canto sobre dos apoyos separados 1 m, con una carga de 1 kN. La carga se puede mover.',r3=['Momento máximo','Tensión máxima','Flecha bajo la carga','Deformación en el centro'],d3a='Posición de la carga',dalt3='Viga con su deformada y su diagrama de momentos',mto='Momento flector',
  s5p='La página entera está en los tres.',c='Contacto')
 W['fr']=dict(
+ fj='Voir le site',
+ fa=['Théorie','Exercices','Examens','Fiches','Corrigés'],fb=['Contraintes','Flexion','Torsion'],fc='Thème',fd=['Pourquoi une aile décroche-t-elle ?','Quand l’angle augmente, l’air se décolle de la face supérieure et la portance chute.'],fe=['L','M','M','J','V'],ff=['Théorie','Exercices','Révision','Annales','Examen'],
+ fg='Exemple réalisé pour cette page avec les quatre fonctions de StudyFlow.',fh='StudyFlow : documents épars classés par thème, le tuteur qui répond à une question, la semaine d’étude et une correction à la main',fi='portance',
  pz=['Pièces du catalogue Onistek : engrenages, bride, cale, bouchon fileté et raccord en laiton','Pièces du catalogue Onistek. Elles peuvent être saisies et déplacées.'],
  rt=['Conception','Matière première','Réglage des outils','Usinage','Contrôle optique','Stockage'],rta='Parcours de fabrication chez USA Group',rtp='Du plan à l’entrepôt. Photos : USA Group.',
  vl=['Plan d’un réservoir qui se relève en modèle 3D','Réservoir d’exemple : le plan se relève en modèle et chaque donnée reste liée à sa place. Il peut être tourné.'],
  gt=['Tablature de guitare défilant sur six cordes','Les cordes peuvent être jouées.'],et='Page réalisée avec explica-tema : la loi de Hooke en trois niveaux, avec un laboratoire interactif',
- li=['Entrée principale du Lycée français de Bilbao','Photo :'],
  cv='CV en PDF',mail='E-mail',idioma='Langue',indice='Pièces',
  h=['Expérience','Projets','Formation','Compétences','Langues','Contact'],
  s1='Onistek',s1m='Développement de nouveaux projets, janvier 2026 – aujourd’hui',
@@ -47,7 +49,5 @@ W['fr']=dict(
  d1='Lecture d’un plan',d1p='Le fonctionnement du lecteur de plans, avec l’engrenage orange de cette page.',d1b='Lire le plan',d1r='Relire',
  f=['Dents','Module','Angle d’hélice','Diamètre extérieur','Alésage','Rainure de clavette','Largeur','Perçages','Matière'],f9='Absente du plan. À demander avant de chiffrer.',dalt='Plan de l’engrenage : vue de face et coupe cotées',
  s2='StudyFlow',s2m='Plateforme d’étude universitaire avec agents d’IA, développée à deux. 2026 – aujourd’hui',
- d2='Révision espacée',d2p='La révision suivante tombe juste avant l’oubli. Chaque réponse déplace la date.',b2=['Oublié','Retenu','Facile'],r2='Prochaine révision dans',dia='jour',dias='jours',reini='Recommencer',ej2='Probabilité de se souvenir',d2n='Algorithme FSRS-5, celui de StudyFlow, avec ses paramètres par défaut.',dalt2='Courbe de l’oubli à chaque révision',
  otros='Autres projets',
- d3='Charge sur une poutre',d3p='Barre d’acier de 20 mm de large et 40 mm de haut sur deux appuis distants de 1 m, avec une charge de 1 kN. La charge peut être déplacée.',r3=['Moment maximal','Contrainte maximale','Flèche sous la charge','Déformation au centre'],d3a='Position de la charge',dalt3='Poutre, sa déformée et son diagramme de moments',mto='Moment fléchissant',
  s5p='Toute la page existe dans les trois.',c='Contact')

@@ -1,13 +1,11 @@
 // Idiomas, demostraciones y unión del desplazamiento con la escena 3D
 const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
 const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches,TX=JSON.parse($('#tx').textContent);
-let L='en';const oyentes=[];
-const num=(v,d=0)=>v.toLocaleString({en:'en-GB',es:'es-ES',fr:'fr-FR'}[L],{minimumFractionDigits:d,maximumFractionDigits:d});
+let L='en';
 function idioma(l,guarda){L=TX[l]?l:'en';const t=TX[L];document.documentElement.lang=L;
   $$('[data-i]').forEach(e=>{e.innerHTML=t[e.dataset.i]});$$('[data-a]').forEach(e=>e.setAttribute('aria-label',t[e.dataset.a]));
   $$('[data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L));$$('[data-pdf]').forEach(a=>a.href=`pdf/CV-Guillermo-Goitia-${L.toUpperCase()}.pdf`);
-  if(guarda){const u=new URL(location);L==='en'?u.searchParams.delete('l'):u.searchParams.set('l',L);history.replaceState(null,'',u)}
-  oyentes.forEach(f=>f())}
+  if(guarda){const u=new URL(location);L==='en'?u.searchParams.delete('l'):u.searchParams.set('l',L);history.replaceState(null,'',u)}}
 $$('[data-l]').forEach(b=>b.onclick=()=>idioma(b.dataset.l,true));
 
 /* 1 · lectura del plano */
@@ -18,34 +16,6 @@ $$('[data-l]').forEach(b=>b.onclick=()=>idioma(b.dataset.l,true));
  b.onclick=leer;
  $$('[data-f]',d).forEach(e=>{e.addEventListener('pointerenter',()=>d.classList.contains('leido')&&marca(e.dataset.f));e.addEventListener('pointerleave',()=>d.classList.contains('leido')&&marca())});
  new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();leer()}},{threshold:.55}).observe(d)}
-
-/* 2 · repaso espaciado, FSRS-5 */
-{const w=[.40255,1.18385,3.173,15.69105,7.1949,.5345,1.4604,.0046,1.54575,.1192,1.01925,1.9395,.11,.29605,2.2698,.2315,2.9898,.51655,.6621];
- const D0=g=>w[4]-Math.exp(w[5]*(g-1))+1,lim=(v,a,b)=>Math.min(b,Math.max(a,v)),R=(t,S)=>Math.pow(1+19/81*t/S,-.5);
- const d=$('#repaso'),c=$('.curva',d),pts=$('.pts',d),rej=$('.rejilla',d),sal=$('output',d);let H;
- const nuevo=()=>{H=[{t:0,S:w[2],D:lim(D0(3),1,10)}]};
- function responde(g){const u=H.at(-1),dt=Math.max(1,Math.round(u.S)),r=R(dt,u.S);
-   const D=lim(w[7]*D0(4)+(1-w[7])*(u.D-w[6]*(g-3)*(10-u.D)/9),1,10);
-   const S=g===1?Math.min(u.S,w[11]*Math.pow(u.D,-w[12])*(Math.pow(u.S+1,w[13])-1)*Math.exp(w[14]*(1-r))):u.S*(1+Math.exp(w[8])*(11-u.D)*Math.pow(u.S,-w[9])*(Math.exp(w[10]*(1-r))-1)*(g===4?w[16]:1));
-   H.push({t:u.t+dt,S:Math.max(.5,S),D,g});if(H.length>9)H.shift();dibuja()}
- function dibuja(){const X0=46,X1=548,Y0=18,Y1=168,t0=H[0].t,u=H.at(-1),fin=(u.t-t0+Math.max(1,Math.round(u.S)))*1.18,x=t=>X0+(X1-X0)*(t-t0)/fin,y=r=>Y1-(Y1-Y0)*(r-.7)/.3;
-   let p='';H.forEach((h,i)=>{const T=i<H.length-1?H[i+1].t-h.t:fin-(h.t-t0);for(let k=0;k<=24;k++){const t=T*k/24;p+=(k?'L':i?'L':'M')+x(h.t+t).toFixed(1)+' '+y(Math.max(.7,R(t,h.S))).toFixed(1)}});c.setAttribute('d',p);
-   const n=u.t+Math.max(1,Math.round(u.S));
-   pts.innerHTML=H.map((h,i)=>i?`<circle cx="${x(h.t)}" cy="${y(1)}" r="4"/>`:'').join('')+`<path class="cae" d="M${x(n)} ${Y0-6}V${Y1}"/><circle class="sig" cx="${x(n)}" cy="${y(R(n-u.t,u.S))}" r="6"/>`;
-   const q=[1,2,5,10,20,50,100,200,500,1000,2000,5000].find(q=>fin/q<=6);let g='';for(let t=0;t<=fin;t+=q)g+=`<text x="${x(t0+t)}" y="${Y1+22}" text-anchor="middle">${num(t0+t)}</text>`;
-   rej.innerHTML=[1,.9,.8,.7].map(r=>`<path d="M${X0} ${y(r)}H${X1}"/><text x="${X0-8}" y="${y(r)+5}" text-anchor="end">${Math.round(r*100)}</text>`).join('')+g;
-   const k=Math.max(1,Math.round(u.S));sal.innerHTML=`${TX[L].r2} <b>${num(k)}</b> ${k===1?TX[L].dia:TX[L].dias}`}
- $$('[data-g]',d).forEach(b=>b.onclick=()=>responde(+b.dataset.g));$('.reini',d).onclick=()=>{nuevo();dibuja()};nuevo();responde(3);oyentes.push(dibuja)}
-
-/* 3 · viga biapoyada con carga puntual (Euler-Bernoulli) */
-{const d=$('#viga'),r=$('input',d),E=210e3,b=20,h=40,I=b*h**3/12,Wf=I/(h/2),P=1000,Lv=1000,X0=40,X1=520,s=$('svg',d);
- const X=v=>X0+(X1-X0)*v/Lv,flecha=(x,a)=>{const B=Lv-a;return x<=a?P*B*x*(Lv*Lv-B*B-x*x)/(6*Lv*E*I):P*a*(Lv-x)*(Lv*Lv-a*a-(Lv-x)**2)/(6*Lv*E*I)};
- function dibuja(){const a=+r.value,M=P*a*(Lv-a)/Lv,yv=78,ym=158,kf=26,km=62/(P*Lv/4);let p='';for(let i=0;i<=60;i++){const x=Lv*i/60;p+=(i?'L':'M')+X(x).toFixed(1)+' '+(yv+flecha(x,a)*kf).toFixed(1)}
-   $('.viga',d).setAttribute('d',p);$('.mom',d).setAttribute('d',`M${X0} ${ym}L${X(a)} ${ym+M*km}L${X1} ${ym}Z`);
-   $('.carga',d).setAttribute('transform',`translate(${X(a)} ${yv+flecha(a,a)*kf-8})`);$('.galga',d).setAttribute('cy',yv+flecha(500,a)*kf+8);
-   const m2=a>=500?P*(Lv-a)*500/Lv:P*a*500/Lv,V=[[M/1000,0,'N·m'],[M/Wf,1,'MPa'],[flecha(a,a),2,'mm'],[m2/Wf/E*1e6,0,'µε']];$$('dd',d).forEach((e,i)=>e.textContent=num(V[i][0],V[i][1])+'\u00a0'+V[i][2]);r.setAttribute('aria-valuetext',num(a/10)+' cm')}
- r.oninput=dibuja;const pon=e=>{const q=s.getBoundingClientRect();r.value=Math.round(Math.min(950,Math.max(50,((e.clientX-q.left)/q.width*560-X0)/(X1-X0)*Lv)));dibuja()};
- s.addEventListener('pointerdown',e=>{s.setPointerCapture(e.pointerId);pon(e)});s.addEventListener('pointermove',e=>s.hasPointerCapture(e.pointerId)&&pon(e));dibuja();oyentes.push(dibuja)}
 
 /* índice lateral y cabecera */
 const sec=$$('[data-e]');const guia=$$('.eje a');

@@ -2,7 +2,7 @@
 
 Portfolio and CV in English, Spanish and French.
 
-The home page is a mechanical assembly in live 3D: it comes apart on load, each part leads to a section, and it goes back together at the end. Three sections include something to try: a drawing that is read field by field, a spaced review curve (FSRS-5) and a beam with a moving load. A one-page CV is available [on screen](https://g2004goitia-collab.github.io/portfolio/cv.html) and in PDF.
+The home page is a mechanical assembly in live 3D: it comes apart on load, each part leads to a section, and it goes back together at the end. Several sections move or can be tried: a drawing that is read field by field, StudyFlow at work, a vessel that goes from drawing to 3D and a small figure for each skill. A one-page CV is available [on screen](https://g2004goitia-collab.github.io/portfolio/cv.html) and in PDF.
 
 | Language | PDF |
 | --- | --- |
@@ -19,10 +19,10 @@ Website: https://g2004goitia-collab.github.io/portfolio/ · [LinkedIn](https://w
 | `textos.py`, `textos_web.py` | Content in the three languages |
 | `generar_web.py` | Builds `index.html`, the home page |
 | `web/escena.js` | 3D scene (three.js): materials, studio lighting, camera positions |
-| `web/pagina.js` | Languages, the three demos, and the link between scroll and scene |
+| `web/pagina.js` | Languages, the drawing reader, and the link between scroll and scene |
 | `web/vida.js` | Animations of each section (parts, manufacturing route, vessel, strings, skill figures). Loaded as is, no build |
 | `web/portada.css` | Home page styles |
-| `fotos/` | Photos. Onistek parts and logo: Onistek. Factory: USA Group. School: [Lyceefrancaisbilbao](https://commons.wikimedia.org/wiki/File:Entrada_principal_del_Colegio_franc%C3%A9s_de_Bilbao.jpg), CC BY-SA 4.0, resized |
+| `fotos/` | Photos. Onistek parts and logo: Onistek. Factory: USA Group. University logo: UAX |
 | `web/conjunto.glb`, `web/ao.webp` | Model of the parts and its baked ambient occlusion |
 | `js/` | Bundled scripts, built with `npm run build` in `web/` |
 | `generar.py`, `estilo.css` | Build `cv.html`, the one-page CV |

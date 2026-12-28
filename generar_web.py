@@ -1,9 +1,9 @@
 # Genera index.html (portada en 3D, inglés por defecto) a partir de textos.py y textos_web.py
-import json
+import json,hashlib
 from textos import T,WEB
 from textos_web import W
 from generar import SITIO
-IDS=['p1','p2','p3','p4','p5','p6']; MAIL='g2004goitia@gmail.com'; GH='https://github.com/g2004goitia-collab'
+IDS=['p1','p2','p3','p4','p5','p6']; MAIL='g2004goitia@gmail.com'; SF='https://web-lits.vercel.app/index.html#que-es'; GH='https://github.com/g2004goitia-collab'
 def plano(l):
     t,w=T[l],W[l]; o={}
     def pon(k,v):
@@ -21,7 +21,7 @@ def h2(i): return f'<h2><i>{i+1}</i>{x(f"h{i}")}</h2>'
 POS=[(21.3,75,36.5,80.5,15,''),(31.2,66,41.5,70.5,18,''),(42.6,68,54.5,59.5,12,''),(62,43,50,41,10,' l'),(79.6,30,69,20.5,14,' l')]
 tags=''.join(f'<a class="tag{c}" href="#{IDS[i]}" style="--x:{a};--y:{b};--mx:{mx};--my:{my};--ml:{ml}"><span><i>{i+1}</i>{x(f"h{i}")}</span></a>' for i,(a,b,mx,my,ml,c) in enumerate(POS))
 langs='<div class="langs" role="group" data-a="idioma" aria-label="Language">'+''.join(f'<button type="button" data-l="{l}" lang="{l}" aria-pressed="{str(l=="en").lower()}" title="{n}">{l.upper()}</button>' for l,n in (('en','English'),('es','Español'),('fr','Français')))+'</div>'
-usados|={'idioma','indice','dalt','dalt2','dalt3','d3a','d1r','dia','dias','r2','c_alt'}
+usados|={'idioma','indice','dalt','d1r','c_alt'}
 # plano del engranaje: 1,25 px/mm; medidas reales de render/piezas.py
 hol=''.join(f'<circle cx="{104+46.25*c:.1f}" cy="{112+46.25*s:.1f}" r="10.25"/>' for c,s in ((.970,.242),(.276,.961),(-.695,.719),(-.970,-.242),(-.276,-.961),(.695,-.719)))
 PLANO=f'''<svg viewBox="0 0 560 250" role="img" data-a="dalt" aria-label="{E['dalt']}">
@@ -49,8 +49,8 @@ RUTA=f'<figure class="ruta" data-a="rta" aria-label="{E["rta"]}"><div class="vis
 DEPO=f'<canvas class="fig" id="deposito" role="img" data-a="vl0" aria-label="{E["vl0"]}"></canvas>{x("vl1","p","pie")}'
 CUER=f'<canvas class="fig" id="cuerdas" role="img" data-a="gt0" aria-label="{E["gt0"]}"></canvas>{x("gt1","p","pie")}'
 ROLLO=f'<a class="rollo" href="https://g2004goitia-collab.github.io/explica-tema/" data-a="et" aria-label="{E["et"]}">{img("explica-tema.webp",800,1140)}</a>'
-LICEO=f'<figure class="liceo iris">{img("liceo.webp",1280,853,chr(32)+"data-a=li0",E["li0"])}<figcaption>{x("li1")} <a href="https://commons.wikimedia.org/wiki/File:Entrada_principal_del_Colegio_franc%C3%A9s_de_Bilbao.jpg">Lyceefrancaisbilbao</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption></figure>'
-usados|={'pz0','rta','vl0','gt0','et','li0'}
+FLUJO=f'<figure class="flujo"><a class="app" href="{SF}" target="_blank" rel="noopener" tabindex="-1" data-a="fj" aria-label="{E["fj"]}"><canvas class="fig" id="flujo" role="img" data-a="fh" aria-label="{E["fh"]}"></canvas></a><ol>'+''.join(f'<li><button type="button"{" aria-current=step" if not i else ""}>{x(f"c_sf2{i}0","b")}{x(f"c_sf2{i}1")}</button></li>' for i in range(4))+f'</ol>{x("fg","figcaption")}</figure>'
+usados|={'pz0','rta','vl0','gt0','et','fh','fc','fi',*(f'f{a}{i}' for a,n in (('a',5),('b',3),('d',2),('e',5),('f',5)) for i in range(n))}
 sec=lambda i,e,cont,cls='':f'<section id="{IDS[i]}" data-e="{e}" class="pieza {cls}"><div class="hueco"></div><div class="txt">{cont}</div></section>'
 idi=''.join(f'<li><button type="button" data-l="{l}" lang="{l}" aria-pressed="{str(l=="en").lower()}">{n}</button>{x(f"c_lang{i}1")}</li>' for i,(l,n) in enumerate((('es','Español'),('fr','Français'),('en','English'))))
 cuerpo=f'''<header class="barra"><a class="yo" href="#inicio">Guillermo Goitia Angoña</a><nav><a href="{WEB[0]}">LinkedIn</a><a href="{GH}">GitHub</a><a href="mailto:{MAIL}">{x("mail")}</a><a href="pdf/CV-Guillermo-Goitia-EN.pdf" data-pdf>{x("cv")}</a></nav>{langs}</header>
@@ -64,26 +64,21 @@ cuerpo=f'''<header class="barra"><a class="yo" href="#inicio">Guillermo Goitia A
 <div class="demo" id="plano"><div class="cab">{x("d1","h4")}{x("d1p","p")}</div>{PLANO}{campos}<button type="button" class="bot" data-i="d1b">{E["d1b"]}</button></div>
 {duo('c_oni2',(0,2,3)).replace('class="duo"','class="filas"')}
 <div class="otro"><h3>USAgroup</h3>{x("c_usa0","p","meta")}{x("c_usa1","p")}{RUTA}</div>""")}
-{sec(1,'bearing',f"""{h2(1)}<h3>{x("s2")}</h3>{x("s2m","p","meta")}{duo('c_sf2',range(4))}
-<div class="demo" id="repaso"><div class="cab">{x("d2","h4")}{x("d2p","p")}</div>
-<svg viewBox="0 0 560 200" role="img" data-a="dalt2" aria-label="{E['dalt2']}"><g class="rejilla"></g><path class="curva"/><g class="pts"></g></svg>{x("ej2","p","pie")}
-<div class="fila"><output></output><div class="bots"><button type="button" class="bot" data-g="1" data-i="b20">{E["b20"]}</button><button type="button" class="bot" data-g="3" data-i="b21">{E["b21"]}</button><button type="button" class="bot" data-g="4" data-i="b22">{E["b22"]}</button><button type="button" class="reini" data-i="reini">{E["reini"]}</button></div></div>{x("d2n","p","pie")}</div>
+{sec(1,'bearing',f"""{h2(1)}<div class="emp"><h3 class="sfm"><a href="{SF}" target="_blank" rel="noopener">studyflow<i></i></a></h3><a class="bot" href="{SF}" target="_blank" rel="noopener">{x("fj")}</a></div>{x("s2m","p","meta")}{FLUJO}
 {x("c_sf3","p","pie")}
 <div class="otro"><h3>Vellum, IndesIAHack 2026</h3>{x("c_ve1","p","meta")}{x("c_ve2","p")}{DEPO}</div>
 <div class="otro duo"><div><h4>TabAI</h4>{x("c_tab","p")}{CUER}</div><div><h4><a href="{GH}/explica-tema">explica-tema</a></h4>{x("c_exp","p")}{ROLLO}</div></div>""",'inv')}
-{sec(2,'wheel',f"""{h2(2)}<h3>{x("c_edu00")}</h3>{x("c_edu01","p","meta")}<div class="otro">{x("c_edu10","h3")}{x("c_edu11","p","meta")}{LICEO}</div>
-<div class="demo" id="viga"><div class="cab">{x("d3","h4")}{x("d3p","p")}</div>
-<svg viewBox="0 0 560 240" role="img" data-a="dalt3" aria-label="{E['dalt3']}"><path class="apoyo" d="M40 86l-11 18h22zM520 86l-11 18h22zM24 104H56M504 104H536"/><path class="viga"/><circle class="galga" cx="280" r="4"/><g class="carga"><path d="M0-46V-6"/><path class="p" d="M0 0l-6-13h12z"/><text x="10" y="-34">1 kN</text></g><path class="mom"/><path class="base" d="M40 158H520"/></svg>
-<label class="desl">{x("d3a")}<input type="range" min="50" max="950" step="10" value="330"></label>
-<dl class="res">{''.join(f'<div>{x(f"r3{i}","dt")}<dd></dd></div>' for i in range(4))}</dl></div>""")}
+{sec(2,'wheel',f"""{h2(2)}<div class="emp uax"><h3>{x("c_edu00")}</h3><img src="fotos/logo-uax.svg" width="90" height="34" alt=""></div>{x("c_edu01","p","meta")}<div class="otro">{x("c_edu10","h3")}{x("c_edu11","p","meta")}</div>""")}
 {sec(3,'shaft',f"""{h2(3)}<div class="dos"><div>{x("c_aero0","h3")}{sk('c_aero1',('estructuras','materiales','fluidos','mecanica','ensayos','diseno'))}</div><div><h3>{x("c_soft0")} <small>({x("c_soft1")})</small></h3>{sk('c_soft2',('codigo','agentes','git'))}</div></div>""",'larga')}
 {sec(4,'nut',f"""{h2(4)}<ul class="idi">{idi}</ul>{x("s5p","p")}<div class="balon"><canvas class="fig" data-g="balon" aria-hidden="true"></canvas><p class="pie"><b>{x("c_bal0")}.</b> {x("c_bal1")}</p></div>""",'inv')}
 <section id="p6" data-e="fin" class="fin"><div class="hueco"></div><div class="txt"><h2>{x("h5")}</h2><a class="correo" href="mailto:{MAIL}">{MAIL}</a><p><a href="{WEB[0]}">LinkedIn</a><a href="{GH}">GitHub</a></p><p class="pie">CV: <a href="pdf/CV-Guillermo-Goitia-EN.pdf">English</a><a href="pdf/CV-Guillermo-Goitia-ES.pdf">Español</a><a href="pdf/CV-Guillermo-Goitia-FR.pdf">Français</a></p></div></section>
 </main>'''
-usados|={'d1b','b20','b21','b22','reini'}
+usados|={'d1b'}
 falta=[k for k in __import__('re').findall(r'data-[ia]="(\w+)"',cuerpo) if k not in usados]; assert not falta,falta
 TX={l:{k:v for k,v in d.items() if k in usados} for l,d in TX.items()}
 desc=E['c_lead']
+# la dirección cambia con el contenido: así el navegador nunca mezcla una página nueva con un archivo viejo guardado
+ver=lambda f: f'{f}?v={hashlib.md5(open(f,"rb").read()).hexdigest()[:8]}'
 open('index.html','w').write(f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -95,14 +90,14 @@ open('index.html','w').write(f'''<!DOCTYPE html>
 <meta property="og:type" content="profile"><meta property="og:title" content="Guillermo Goitia Angoña"><meta property="og:description" content="{desc}"><meta property="og:url" content="{SITIO}"><meta property="og:image" content="{SITIO}portada.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%23f4500f' stroke-width='8' stroke-dasharray='5.76 2.88'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='%23f4500f' stroke-width='5'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Hanken+Grotesk:wght@400..700&display=swap">
-<link rel="stylesheet" href="web/portada.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Hanken+Grotesk:wght@400..700&family=Caveat:wght@600&display=swap">
+<link rel="stylesheet" href="{ver("web/portada.css")}">
 </head>
 <body>
 {cuerpo}
 <script type="application/json" id="tx">{json.dumps(TX,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')}</script>
-<script type="module" src="js/pagina.js"></script>
-<script type="module" src="web/vida.js"></script>
+<script type="module" src="{ver("js/pagina.js")}"></script>
+<script type="module" src="{ver("web/vida.js")}"></script>
 </body>
 </html>
 ''')
