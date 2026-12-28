@@ -20,7 +20,9 @@ Website: https://g2004goitia-collab.github.io/portfolio/ · [LinkedIn](https://w
 | `generar_web.py` | Builds `index.html`, the home page |
 | `web/escena.js` | 3D scene (three.js): materials, studio lighting, camera positions |
 | `web/pagina.js` | Languages, the three demos, and the link between scroll and scene |
+| `web/vida.js` | Animations of each section (parts, manufacturing route, vessel, strings, skill figures). Loaded as is, no build |
 | `web/portada.css` | Home page styles |
+| `fotos/` | Photos. Onistek parts and logo: Onistek. Factory: USA Group. School: [Lyceefrancaisbilbao](https://commons.wikimedia.org/wiki/File:Entrada_principal_del_Colegio_franc%C3%A9s_de_Bilbao.jpg), CC BY-SA 4.0, resized |
 | `web/conjunto.glb`, `web/ao.webp` | Model of the parts and its baked ambient occlusion |
 | `js/` | Bundled scripts, built with `npm run build` in `web/` |
 | `generar.py`, `estilo.css` | Build `cv.html`, the one-page CV |

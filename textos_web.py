@@ -1,6 +1,11 @@
 # Textos propios de la portada en 3D (los del CV están en textos.py). Sin primera persona.
 W={}
 W['en']=dict(
+ pz=['Parts from the Onistek catalogue: gears, flange, wedge, threaded plug and brass fitting','Parts from the Onistek catalogue. They can be picked up and dragged.'],
+ rt=['Design','Raw material','Tool setting','Machining','Optical inspection','Storage'],rta='Manufacturing route at USA Group',rtp='From the drawing to the warehouse. Photos: USA Group.',
+ vl=['Drawing of a vessel that lifts into a 3D model','Example vessel: the drawing lifts into a model and each value stays attached to its place. It can be turned.'],
+ gt=['Guitar tablature moving over six strings','The strings can be played.'],et='Page made with explica-tema: Hooke’s law in three layers, with an interactive lab',
+ li=['Main entrance of the Lycée Français de Bilbao','Photo:'],
  cv='CV in PDF',mail='Email',idioma='Language',indice='Parts',
  h=['Experience','Projects','Education','Skills','Languages','Contact'],
  s1='Onistek',s1m='New Project Development, Jan 2026 – present',
@@ -13,6 +18,11 @@ W['en']=dict(
  d3='Load on a beam',d3p='Steel bar, 20 mm wide and 40 mm deep, on two supports 1 m apart, with a load of 1 kN. The load can be moved.',r3=['Maximum moment','Maximum stress','Deflection under the load','Strain at mid-span'],d3a='Position of the load',dalt3='Beam with its deflection and its bending moment diagram',mto='Bending moment',
  s5p='The whole page is available in all three.',c='Contact')
 W['es']=dict(
+ pz=['Piezas del catálogo de Onistek: engranajes, brida, cuña, tapón roscado y racor de latón','Piezas del catálogo de Onistek. Se pueden coger y arrastrar.'],
+ rt=['Diseño','Materia prima','Reglaje de útiles','Mecanizado','Inspección óptica','Almacén'],rta='Ruta de fabricación en USA Group',rtp='Del plano al almacén. Fotos: USA Group.',
+ vl=['Plano de un depósito que se levanta hasta ser un modelo 3D','Depósito de ejemplo: el plano se levanta hasta ser un modelo y cada dato sigue unido a su sitio. Se puede girar.'],
+ gt=['Tablatura de guitarra que avanza sobre seis cuerdas','Las cuerdas se pueden tocar.'],et='Página hecha con explica-tema: la ley de Hooke en tres capas, con un laboratorio interactivo',
+ li=['Entrada principal del Liceo Francés de Bilbao','Foto:'],
  cv='CV en PDF',mail='Correo',idioma='Idioma',indice='Piezas',
  h=['Experiencia','Proyectos','Formación','Competencias','Idiomas','Contacto'],
  s1='Onistek',s1m='Desarrollo de Nuevos Proyectos, enero de 2026 – actualidad',
@@ -25,6 +35,11 @@ W['es']=dict(
  d3='Carga sobre una viga',d3p='Barra de acero de 20 mm de ancho y 40 mm de canto sobre dos apoyos separados 1 m, con una carga de 1 kN. La carga se puede mover.',r3=['Momento máximo','Tensión máxima','Flecha bajo la carga','Deformación en el centro'],d3a='Posición de la carga',dalt3='Viga con su deformada y su diagrama de momentos',mto='Momento flector',
  s5p='La página entera está en los tres.',c='Contacto')
 W['fr']=dict(
+ pz=['Pièces du catalogue Onistek : engrenages, bride, cale, bouchon fileté et raccord en laiton','Pièces du catalogue Onistek. Elles peuvent être saisies et déplacées.'],
+ rt=['Conception','Matière première','Réglage des outils','Usinage','Contrôle optique','Stockage'],rta='Parcours de fabrication chez USA Group',rtp='Du plan à l’entrepôt. Photos : USA Group.',
+ vl=['Plan d’un réservoir qui se relève en modèle 3D','Réservoir d’exemple : le plan se relève en modèle et chaque donnée reste liée à sa place. Il peut être tourné.'],
+ gt=['Tablature de guitare défilant sur six cordes','Les cordes peuvent être jouées.'],et='Page réalisée avec explica-tema : la loi de Hooke en trois niveaux, avec un laboratoire interactif',
+ li=['Entrée principale du Lycée français de Bilbao','Photo :'],
  cv='CV en PDF',mail='E-mail',idioma='Langue',indice='Pièces',
  h=['Expérience','Projets','Formation','Compétences','Langues','Contact'],
  s1='Onistek',s1m='Développement de nouveaux projets, janvier 2026 – aujourd’hui',

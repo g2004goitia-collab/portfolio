@@ -16,7 +16,7 @@ def plano(l):
 TX={l:plano(l) for l in T}; E=TX['en']; usados=set()
 def x(k,tag='span',c=''): usados.add(k); return f'<{tag}{f" class={c}" if c else ""} data-i="{k}">{E[k]}</{tag}>'
 def duo(k,ii): return '<div class="duo">'+''.join(f'<div>{x(f"{k}{i}0","h4")}{x(f"{k}{i}1","p")}</div>' for i in ii)+'</div>'
-def sk(k,n): return '<dl class="sk">'+''.join(f'<div>{x(f"{k}{i}0","dt")}{x(f"{k}{i}1","dd")}</div>' for i in range(n))+'</dl>'
+def sk(k,g): return '<dl class="sk">'+''.join(f'<div><canvas class="fig" data-g="{c}" aria-hidden="true"></canvas>{x(f"{k}{i}0","dt")}{x(f"{k}{i}1","dd")}</div>' for i,c in enumerate(g))+'</dl>'
 def h2(i): return f'<h2><i>{i+1}</i>{x(f"h{i}")}</h2>'
 POS=[(21.3,75,36.5,80.5,15,''),(31.2,66,41.5,70.5,18,''),(42.6,68,54.5,59.5,12,''),(62,43,50,41,10,' l'),(79.6,30,69,20.5,14,' l')]
 tags=''.join(f'<a class="tag{c}" href="#{IDS[i]}" style="--x:{a};--y:{b};--mx:{mx};--my:{my};--ml:{ml}"><span><i>{i+1}</i>{x(f"h{i}")}</span></a>' for i,(a,b,mx,my,ml,c) in enumerate(POS))
@@ -40,6 +40,17 @@ PLANO=f'''<svg viewBox="0 0 560 250" role="img" data-a="dalt" aria-label="{E['da
 </svg>'''
 VAL=['30','4','14°','128 mm','24 mm','7 mm','30 mm','6 × Ø16.4 mm']
 campos='<dl class="campos">'+''.join(f'<div data-f="{i}">{x(f"f{i}","dt")}<dd>{v}</dd></div>' for i,v in enumerate(VAL))+f'<div data-f="8" class="falta">{x("f8","dt")}{x("f9","dd")}</div></dl>'
+img=lambda f,w,h,extra='',alt='': f'<img src="fotos/{f}" width="{w}" height="{h}" alt="{alt}" loading="lazy" decoding="async"{extra}>'
+# piezas de la foto de catálogo de Onistek, recortadas: archivo, px, posición y ancho en % de la mesa
+MESA=[('engranaje',488,468,33,17,34),('brida',432,358,2,2,29),('corona',408,275,69,58,29),('cuna',383,288,72,3,25),('tapon',269,296,6,55,21),('racor',439,128,31,83,27),('helicoidal',215,357,60,1,11.5)]
+MESA=f'<figure><div class="mesa" role="img" data-a="pz0" aria-label="{E["pz0"]}">'+''.join(img(f'oni-{n}.webp',w,h,f' style="--x:{a};--y:{b};--w:{c}"') for n,w,h,a,b,c in MESA)+f'</div>{x("pz1","figcaption")}</figure>'
+PASOS=['1-diseno','2-material','3-utillaje','4-mecanizado','5-inspeccion','6-almacen']
+RUTA=f'<figure class="ruta" data-a="rta" aria-label="{E["rta"]}"><div class="vista">'+''.join(img(f'usa-{p}.webp',768,432) for p in PASOS)+'<i class="filo"></i></div><ol>'+''.join(f'<li><button type="button"{" aria-current=step" if not i else ""}>{x(f"rt{i}")}</button></li>' for i in range(6))+f'</ol>{x("rtp","figcaption")}</figure>'
+DEPO=f'<canvas class="fig" id="deposito" role="img" data-a="vl0" aria-label="{E["vl0"]}"></canvas>{x("vl1","p","pie")}'
+CUER=f'<canvas class="fig" id="cuerdas" role="img" data-a="gt0" aria-label="{E["gt0"]}"></canvas>{x("gt1","p","pie")}'
+ROLLO=f'<a class="rollo" href="https://g2004goitia-collab.github.io/explica-tema/" data-a="et" aria-label="{E["et"]}">{img("explica-tema.webp",800,1140)}</a>'
+LICEO=f'<figure class="liceo iris">{img("liceo.webp",1280,853,chr(32)+"data-a=li0",E["li0"])}<figcaption>{x("li1")} <a href="https://commons.wikimedia.org/wiki/File:Entrada_principal_del_Colegio_franc%C3%A9s_de_Bilbao.jpg">Lyceefrancaisbilbao</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption></figure>'
+usados|={'pz0','rta','vl0','gt0','et','li0'}
 sec=lambda i,e,cont,cls='':f'<section id="{IDS[i]}" data-e="{e}" class="pieza {cls}"><div class="hueco"></div><div class="txt">{cont}</div></section>'
 idi=''.join(f'<li><button type="button" data-l="{l}" lang="{l}" aria-pressed="{str(l=="en").lower()}">{n}</button>{x(f"c_lang{i}1")}</li>' for i,(l,n) in enumerate((('es','Español'),('fr','Français'),('en','English'))))
 cuerpo=f'''<header class="barra"><a class="yo" href="#inicio">Guillermo Goitia Angoña</a><nav><a href="{WEB[0]}">LinkedIn</a><a href="{GH}">GitHub</a><a href="mailto:{MAIL}">{x("mail")}</a><a href="pdf/CV-Guillermo-Goitia-EN.pdf" data-pdf>{x("cv")}</a></nav>{langs}</header>
@@ -49,24 +60,24 @@ cuerpo=f'''<header class="barra"><a class="yo" href="#inicio">Guillermo Goitia A
 <section id="inicio" data-e="inicio" class="inicio"><div class="id"><h1>Guillermo<br>Goitia Angoña</h1><p class="role">{x("c_rol0")}<br>{x("c_rol1")}</p></div>
 <div class="hueco pic"><picture class="foto"><source media="(max-width:700px)" srcset="despiece-v.webp"><img src="despiece.webp" width="2400" height="1260" alt="{E['c_alt']}"></picture>{tags}</div>
 <p class="lead">{x("c_lead")}</p></section>
-{sec(0,'gear',f"""{h2(0)}<h3>{x("s1")}</h3>{x("s1m","p","meta")}{x("s1p","p","ent")}
+{sec(0,'gear',f"""{h2(0)}<div class="emp"><h3>{x("s1")}</h3><img src="fotos/logo-onistek.png" width="436" height="123" alt=""></div>{x("s1m","p","meta")}{x("s1p","p","ent")}{MESA}
 <div class="demo" id="plano"><div class="cab">{x("d1","h4")}{x("d1p","p")}</div>{PLANO}{campos}<button type="button" class="bot" data-i="d1b">{E["d1b"]}</button></div>
 {duo('c_oni2',(0,2,3)).replace('class="duo"','class="filas"')}
-<div class="otro"><h3>USAgroup</h3>{x("c_usa0","p","meta")}{x("c_usa1","p")}</div>""")}
+<div class="otro"><h3>USAgroup</h3>{x("c_usa0","p","meta")}{x("c_usa1","p")}{RUTA}</div>""")}
 {sec(1,'bearing',f"""{h2(1)}<h3>{x("s2")}</h3>{x("s2m","p","meta")}{duo('c_sf2',range(4))}
 <div class="demo" id="repaso"><div class="cab">{x("d2","h4")}{x("d2p","p")}</div>
 <svg viewBox="0 0 560 200" role="img" data-a="dalt2" aria-label="{E['dalt2']}"><g class="rejilla"></g><path class="curva"/><g class="pts"></g></svg>{x("ej2","p","pie")}
 <div class="fila"><output></output><div class="bots"><button type="button" class="bot" data-g="1" data-i="b20">{E["b20"]}</button><button type="button" class="bot" data-g="3" data-i="b21">{E["b21"]}</button><button type="button" class="bot" data-g="4" data-i="b22">{E["b22"]}</button><button type="button" class="reini" data-i="reini">{E["reini"]}</button></div></div>{x("d2n","p","pie")}</div>
 {x("c_sf3","p","pie")}
-<div class="otro"><h3>Vellum, IndesIAHack 2026</h3>{x("c_ve1","p","meta")}{x("c_ve2","p")}</div>
-<div class="otro duo"><div><h4>TabAI</h4>{x("c_tab","p")}</div><div><h4><a href="{GH}/explica-tema">explica-tema</a></h4>{x("c_exp","p")}</div></div>""",'inv')}
-{sec(2,'wheel',f"""{h2(2)}<h3>{x("c_edu00")}</h3>{x("c_edu01","p","meta")}<div class="otro">{x("c_edu10","h3")}{x("c_edu11","p","meta")}</div>
+<div class="otro"><h3>Vellum, IndesIAHack 2026</h3>{x("c_ve1","p","meta")}{x("c_ve2","p")}{DEPO}</div>
+<div class="otro duo"><div><h4>TabAI</h4>{x("c_tab","p")}{CUER}</div><div><h4><a href="{GH}/explica-tema">explica-tema</a></h4>{x("c_exp","p")}{ROLLO}</div></div>""",'inv')}
+{sec(2,'wheel',f"""{h2(2)}<h3>{x("c_edu00")}</h3>{x("c_edu01","p","meta")}<div class="otro">{x("c_edu10","h3")}{x("c_edu11","p","meta")}{LICEO}</div>
 <div class="demo" id="viga"><div class="cab">{x("d3","h4")}{x("d3p","p")}</div>
 <svg viewBox="0 0 560 240" role="img" data-a="dalt3" aria-label="{E['dalt3']}"><path class="apoyo" d="M40 86l-11 18h22zM520 86l-11 18h22zM24 104H56M504 104H536"/><path class="viga"/><circle class="galga" cx="280" r="4"/><g class="carga"><path d="M0-46V-6"/><path class="p" d="M0 0l-6-13h12z"/><text x="10" y="-34">1 kN</text></g><path class="mom"/><path class="base" d="M40 158H520"/></svg>
 <label class="desl">{x("d3a")}<input type="range" min="50" max="950" step="10" value="330"></label>
 <dl class="res">{''.join(f'<div>{x(f"r3{i}","dt")}<dd></dd></div>' for i in range(4))}</dl></div>""")}
-{sec(3,'shaft',f"""{h2(3)}<div class="dos"><div>{x("c_aero0","h3")}{sk('c_aero1',6)}</div><div><h3>{x("c_soft0")} <small>({x("c_soft1")})</small></h3>{sk('c_soft2',3)}</div></div>""",'larga')}
-{sec(4,'nut',f"""{h2(4)}<ul class="idi">{idi}</ul>{x("s5p","p")}<p class="pie"><b>{x("c_bal0")}.</b> {x("c_bal1")}</p>""",'inv')}
+{sec(3,'shaft',f"""{h2(3)}<div class="dos"><div>{x("c_aero0","h3")}{sk('c_aero1',('estructuras','materiales','fluidos','mecanica','ensayos','diseno'))}</div><div><h3>{x("c_soft0")} <small>({x("c_soft1")})</small></h3>{sk('c_soft2',('codigo','agentes','git'))}</div></div>""",'larga')}
+{sec(4,'nut',f"""{h2(4)}<ul class="idi">{idi}</ul>{x("s5p","p")}<div class="balon"><canvas class="fig" data-g="balon" aria-hidden="true"></canvas><p class="pie"><b>{x("c_bal0")}.</b> {x("c_bal1")}</p></div>""",'inv')}
 <section id="p6" data-e="fin" class="fin"><div class="hueco"></div><div class="txt"><h2>{x("h5")}</h2><a class="correo" href="mailto:{MAIL}">{MAIL}</a><p><a href="{WEB[0]}">LinkedIn</a><a href="{GH}">GitHub</a></p><p class="pie">CV: <a href="pdf/CV-Guillermo-Goitia-EN.pdf">English</a><a href="pdf/CV-Guillermo-Goitia-ES.pdf">Español</a><a href="pdf/CV-Guillermo-Goitia-FR.pdf">Français</a></p></div></section>
 </main>'''
 usados|={'d1b','b20','b21','b22','reini'}
@@ -91,6 +102,7 @@ open('index.html','w').write(f'''<!DOCTYPE html>
 {cuerpo}
 <script type="application/json" id="tx">{json.dumps(TX,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')}</script>
 <script type="module" src="js/pagina.js"></script>
+<script type="module" src="web/vida.js"></script>
 </body>
 </html>
 ''')
