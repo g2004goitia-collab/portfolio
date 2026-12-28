@@ -151,6 +151,14 @@ input[type=range]{width:100%;height:28px;margin:0;accent-color:var(--hot);cursor
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 @media print{.fondo,.eje,.barra,.hueco{display:none}}
 
+/* accesos directos y zonas de toque en el móvil, donde no cabe el menú */
+.acc{display:none}
+@media(max-width:700px){
+ .acc{display:flex;align-items:center;gap:6px 20px;margin-top:16px;position:relative;z-index:3}
+ .acc a{display:flex;align-items:center;min-height:44px}.acc .bot{text-decoration:none;padding:0 18px}
+ .fin p a{display:inline-flex;align-items:center;min-height:44px}.fin p{align-items:center;margin-top:10px}
+}
+
 /* fotos y figuras vivas (web/vida.js) */
 @media screen{
 canvas.fig{display:none}.js canvas.fig{display:block}

@@ -57,7 +57,7 @@ cuerpo=f'''<header class="barra"><a class="yo" href="#inicio">Guillermo Goitia A
 <div class="fondo" aria-hidden="true"><canvas id="escena"></canvas></div>
 <nav class="eje" data-a="indice" aria-label="Parts">{''.join(f'<a href="#{IDS[i]}"><b>{i+1}</b>{x(f"h{i}")}</a>' for i in range(5))}</nav>
 <main>
-<section id="inicio" data-e="inicio" class="inicio"><div class="id"><h1>Guillermo<br>Goitia Angoña</h1><p class="role">{x("c_rol0")}<br>{x("c_rol1")}</p></div>
+<section id="inicio" data-e="inicio" class="inicio"><div class="id"><h1>Guillermo<br>Goitia Angoña</h1><p class="role">{x("c_rol0")}<br>{x("c_rol1")}</p><p class="acc"><a class="bot" href="pdf/CV-Guillermo-Goitia-EN.pdf" data-pdf>{x("cv")}</a><a href="{WEB[0]}">LinkedIn</a><a href="mailto:{MAIL}">{x("mail")}</a></p></div>
 <div class="hueco pic"><picture class="foto"><source media="(max-width:700px)" srcset="despiece-v.webp"><img src="despiece.webp" width="2400" height="1260" alt="{E['c_alt']}"></picture>{tags}</div>
 <p class="lead">{x("c_lead")}</p></section>
 {sec(0,'gear',f"""{h2(0)}<div class="emp"><h3>{x("s1")}</h3><img src="fotos/logo-onistek.png" width="436" height="123" alt=""></div>{x("s1m","p","meta")}{x("s1p","p","ent")}{MESA}
