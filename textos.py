@@ -8,9 +8,9 @@ T['en']=dict(
  sec=['Experience','Projects','Education','Skills','Languages'],
  lead='Aerospace Engineering degree in progress and self-taught software skills, applied to the manufacture of mechanical parts: drawing reading, quoting and process automation.',
  oni=('Bizkaia, Jan 2026 – present','New Project Development. Mechanical parts made to drawing.',[
-  ('Internal platform development','Single system for customers, quotes, orders, deadlines, invoicing and payments, synchronised with the ERP (Business Central). In daily use.'),
-  ('AI drawing reader','Extraction of material, dimensions, tolerances and treatments from PDF, with missing data flagged and human review before any price request.'),
-  ('Automation with agents','Email triage, logging of requests for quotation, TicketBAI invoices and alerts on deliveries at risk.'),
+  ('Internal platform development','Single system for customers, quotes, orders, deadlines, invoicing and payments, synchronised with the ERP (Business Central). In daily use. Docker for the CAD environment and backup tests.'),
+  ('AI drawing reader','Extraction of material, dimensions, tolerances and treatments from PDF, with missing data flagged and human review. 3D model and supplier drawing generated from the values read.'),
+  ('Automation with agents','Email triage, logging of requests for quotation, TicketBAI invoices and alerts on deliveries at risk. Internal assistant with RAG over company documents.'),
   ('Quoting and new business','Requests for quotation and technical sheets from customer drawings. Business development support in Spain and Europe.')]),
  usa=('Internship, Jun – Jul 2025','Ermua (Bizkaia). First contact with industrial production processes.'),
  sf=('2026 – present','University study platform with AI agents, built by a team of two',[
@@ -34,9 +34,9 @@ T['es']=dict(
  sec=['Experiencia','Proyectos','Formación','Competencias','Idiomas'],
  lead='Ingeniería Aeroespacial en curso y formación autodidacta en software, aplicadas a la fabricación de piezas mecánicas: lectura de planos, cotización y automatización de procesos.',
  oni=('Bizkaia, enero de 2026 – actualidad','Desarrollo de Nuevos Proyectos. Piezas mecánicas bajo plano.',[
-  ('Desarrollo de plataforma interna','Sistema único para clientes, ofertas, pedidos, plazos, facturación y cobros, sincronizado con el ERP (Business Central). En uso diario.'),
-  ('Lector de planos con IA','Extracción de material, cotas, tolerancias y tratamientos desde PDF, con aviso de datos ausentes y revisión humana antes de pedir precio.'),
-  ('Automatización con agentes','Clasificación del correo, registro de peticiones de oferta, facturas TicketBAI y avisos de entregas en riesgo.'),
+  ('Desarrollo de plataforma interna','Sistema único para clientes, ofertas, pedidos, plazos, facturación y cobros, sincronizado con el ERP (Business Central). En uso diario. Docker para el entorno de CAD y las pruebas de copias.'),
+  ('Lector de planos con IA','Extracción de material, cotas, tolerancias y tratamientos desde PDF, con aviso de datos ausentes y revisión humana. Modelo 3D y plano para el proveedor generados con los datos leídos.'),
+  ('Automatización con agentes','Clasificación del correo, registro de peticiones de oferta, facturas TicketBAI y avisos de entregas en riesgo. Asistente interno con RAG sobre los documentos de la empresa.'),
   ('Cotización y captación','Peticiones de oferta y fichas técnicas a partir de planos de cliente. Apoyo a la captación en España y Europa.')]),
  usa=('Prácticas, junio – julio de 2025','Ermua (Bizkaia). Primer contacto con procesos de producción industrial.'),
  sf=('2026 – actualidad','Plataforma de estudio universitario con agentes de IA, desarrollada en equipo de dos',[
@@ -60,9 +60,9 @@ T['fr']=dict(
  sec=['Expérience','Projets','Formation','Compétences','Langues'],
  lead='Cursus d’ingénierie aérospatiale en cours et formation autodidacte en logiciel, appliqués à la fabrication de pièces mécaniques : lecture de plans, chiffrage et automatisation des processus.',
  oni=('Biscaye, janvier 2026 – aujourd’hui','Développement de nouveaux projets. Pièces mécaniques sur plan.',[
-  ('Développement d’une plateforme interne','Système unique pour clients, offres, commandes, délais, factures et paiements, synchronisé avec l’ERP (Business Central). Utilisé au quotidien.'),
-  ('Lecteur de plans par IA','Extraction des matériaux, cotes, tolérances et traitements depuis un PDF, avec signalement des données manquantes et contrôle humain avant toute demande de prix.'),
-  ('Automatisation par agents','Tri des e-mails, enregistrement des demandes de prix, factures TicketBAI et alertes sur les livraisons à risque.'),
+  ('Développement d’une plateforme interne','Système unique pour clients, offres, commandes, délais, factures et paiements, synchronisé avec l’ERP (Business Central). Utilisé au quotidien. Docker pour l’environnement CAO et les tests de sauvegarde.'),
+  ('Lecteur de plans par IA','Extraction des matériaux, cotes, tolérances et traitements depuis un PDF, avec signalement des données manquantes et contrôle humain. Modèle 3D et plan fournisseur générés à partir des données lues.'),
+  ('Automatisation par agents','Tri des e-mails, enregistrement des demandes de prix, factures TicketBAI et alertes sur les livraisons à risque. Assistant interne avec RAG sur les documents de l’entreprise.'),
   ('Chiffrage et prospection','Demandes de prix et fiches techniques à partir des plans des clients. Appui à la prospection en Espagne et en Europe.')]),
  usa=('Stage, juin – juillet 2025','Ermua (Biscaye). Premier contact avec les procédés de production industrielle.'),
  sf=('2026 – aujourd’hui','Plateforme d’étude universitaire avec agents d’IA, développée à deux',[

@@ -99,6 +99,28 @@ const paso=(r,a,b)=>lim((innerHeight*a-r.top)/(innerHeight*(a-b)),0,1);
   // al elegir una función se queda en ella
   B.forEach((b,i)=>b.onclick=()=>{solo=false;f.classList.remove('sola');ir(i);if(quieto)cv.dispatchEvent(new Event('pinta'))})}}
 
+/* Onistek: comparar el plano del cliente con el que se genera para el proveedor. Al llegar, la línea hace una pasada */
+{const f=$('.compara');if(f){const r=$('input',f),pon=v=>f.style.setProperty('--c',v+'%');let t=quieto?9:-1;r.addEventListener('input',()=>{t=9;pon(r.value)});
+  if(!quieto){pon(100);r.value=100;new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){t=0;o.disconnect()}},{threshold:.45}).observe(f);
+    vive(f,dt=>{if(t<0||t>3)return;t+=dt;const v=t<1.7?mez(100,8,suave(t/1.7)):mez(8,50,suave((t-1.7)/1.1));pon(v.toFixed(1));r.value=v})}}}
+
+/* Onistek: el eje de prueba, girado desde su perfil [x, radio] en mm */
+{const cv=$('#eje');if(cv){const P=[[0,0],[0,14],[1,15],[40,15],[40,20],[80,20],[80,12.5],[119,12.5],[120,11.5],[120,0]],n=44;let mano=0,ag=false,ux=0;
+  cv.addEventListener('pointerdown',e=>{ag=true;ux=e.clientX;cv.setPointerCapture(e.pointerId)});cv.addEventListener('pointermove',e=>{if(ag){mano+=(e.clientX-ux)*.01;ux=e.clientX;if(quieto)cv.dispatchEvent(new Event('pinta'))}});cv.addEventListener('pointerup',()=>ag=false);cv.addEventListener('pointercancel',()=>ag=false);
+  lienzo(cv,(c,w,h,t)=>{const a=.75+Math.sin(t*.45)*.55+mano,ca=Math.cos(a),sa=Math.sin(a),ci=Math.cos(.42),si=Math.sin(.42),k=Math.min(w/132,h/74),C=[];
+    const gira=(x,y,z)=>{const X=x*ca+z*sa,Z=-x*sa+z*ca;return[X,y*ci-Z*si,y*si+Z*ci]};
+    for(let i=0;i<P.length-1;i++){const [x0,r0]=P[i],[x1,r1]=P[i+1],L=Math.hypot(x1-x0,r1-r0),nx=(r0-r1)/L,nr=(x1-x0)/L;
+      for(let j=0;j<n;j++){const A=j/n*TAU,B=(j+1)/n*TAU,m=(A+B)/2,N=gira(nx,nr*Math.cos(m),nr*Math.sin(m));if(N[2]<=0)continue;
+        const q=[[x0,r0,A],[x1,r1,A],[x1,r1,B],[x0,r0,B]].map(([x,r,g])=>gira(x-60,r*Math.cos(g),r*Math.sin(g))),luz=Math.max(0,N[0]*-.35+N[1]*.72+N[2]*.6),b=Math.pow(luz,14)*.5,v=[74,82,90].map(u=>Math.round(Math.min(255,u+luz*118+b*130)));C.push([q[0][2]+q[1][2]+q[2][2]+q[3][2],q,`rgb(${v})`])}}
+    C.sort((p,q)=>p[0]-q[0]);c.lineWidth=.8;for(const [,q,col] of C){c.beginPath();q.forEach((p,i)=>c[i?'lineTo':'moveTo'](w/2+p[0]*k,h/2-p[1]*k));c.closePath();c.fillStyle=c.strokeStyle=col;c.fill();c.stroke()}},0)}}
+
+/* Onistek: pregunta, búsqueda en el documento y respuesta con su cita */
+{const v=$('.vora');if(v){const TX=JSON.parse($('#tx').textContent),x=k=>(TX[raiz.lang]||TX.en)[k],q=$('.q span',v),r=$('.r span',v);let id=0;
+  const escribe=(e,k,sigue)=>{let n=0;const paso=()=>{const s=x(k);e.textContent=s.slice(0,++n);if(n<s.length)id=setTimeout(paso,24);else sigue()};paso()},fase=k=>v.dataset.fase=k;
+  function corre(){clearTimeout(id);q.textContent=r.textContent='';fase('pregunta');escribe(q,'vo2',()=>{fase('busca');id=setTimeout(()=>{fase('halla');id=setTimeout(()=>{fase('responde');escribe(r,'vo3',()=>fase('fin'))},650)},1500)})}
+  $('button',v).onclick=()=>{if(!quieto)corre()};if(quieto)$('button',v).hidden=true;
+  else{fase('pregunta');new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();corre()}},{threshold:.4}).observe(v)}}}
+
 /* Vellum: el alzado de un depósito se levanta hasta ser un modelo 3D al ritmo del desplazamiento */
 {const cv=$('#deposito');if(cv){let giro=0,ag=false,ux=0,mano=0;
   cv.addEventListener('pointerdown',e=>{ag=true;ux=e.clientX;cv.setPointerCapture(e.pointerId)});cv.addEventListener('pointermove',e=>{if(ag){mano+=(e.clientX-ux)*.01;ux=e.clientX}});cv.addEventListener('pointerup',()=>ag=false);cv.addEventListener('pointercancel',()=>ag=false);

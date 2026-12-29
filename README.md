@@ -22,7 +22,7 @@ Website: https://g2004goitia-collab.github.io/portfolio/ · [LinkedIn](https://w
 | `web/pagina.js` | Languages, the drawing reader, and the link between scroll and scene |
 | `web/vida.js` | Animations of each section (parts, manufacturing route, StudyFlow window, vessel, skill figures). Loaded as is, no build |
 | `web/portada.css` | Home page styles |
-| `fotos/` | Photos. Onistek parts and logo: Onistek. Factory: USA Group. University logo: UAX |
+| `fotos/` | Photos. Onistek parts and logo: Onistek. `eje-*.svg`: drawings of an invented test shaft. Factory: USA Group. University logo: UAX |
 | `web/conjunto.glb`, `web/ao.webp` | Model of the parts and its baked ambient occlusion |
 | `js/` | Bundled scripts, built with `npm run build` in `web/` |
 | `generar.py`, `estilo.css` | Build `cv.html`, the one-page CV |

@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="297mm" height="210mm" viewBox="0 0 297 210" font-family="Liberation Sans, Arial, sans-serif" font-size="3.5">
+    <defs>
+    <marker id="f" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto-start-reverse">
+      <path d="M0,1.5 L10,5 L0,8.5 z" fill="#000"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="297" height="210" fill="#fff"/>
+  <rect x="10" y="10" width="277" height="190" fill="none" stroke="#000" stroke-width="0.5"/>
+  <g font-size="3" text-anchor="middle">
+    <text x="45" y="8.2">1</text><text x="115" y="8.2">2</text><text x="185" y="8.2">3</text><text x="255" y="8.2">4</text>
+    <text x="7" y="45">A</text><text x="7" y="105">B</text><text x="7" y="165">C</text>
+  </g>
+
+    <g transform="translate(23.43,-4)">
+  <g fill="none" stroke="#000" stroke-width="0.5" stroke-linejoin="round">
+    <path d="M70,81 L71,80 L110,80 L110,75 L150,75 L150,82.5 L189,82.5 L190,83.5 L190,106.5 L189,107.5 L150,107.5 L150,115 L110,115 L110,110 L71,110 L70,109 Z"/>
+    <line x1="71" y1="80" x2="71" y2="110"/>
+    <line x1="110" y1="80" x2="110" y2="110"/>
+    <line x1="150" y1="82.5" x2="150" y2="107.5"/>
+    <line x1="189" y1="82.5" x2="189" y2="107.5"/>
+  </g>
+  <line x1="64" y1="95" x2="196" y2="95" stroke="#000" stroke-width="0.18" stroke-dasharray="8 1.5 1 1.5"/>
+
+    <g fill="none" stroke="#000" stroke-width="0.18">
+    <line x1="70" y1="111" x2="70" y2="138"/><line x1="190" y1="108.5" x2="190" y2="138"/>
+    <line x1="70" y1="135" x2="190" y2="135" marker-start="url(#f)" marker-end="url(#f)"/>
+    <line x1="70" y1="79" x2="70" y2="59"/><line x1="110" y1="74" x2="110" y2="59"/><line x1="150" y1="74" x2="150" y2="59"/>
+    <line x1="70" y1="62" x2="110" y2="62" marker-start="url(#f)" marker-end="url(#f)"/>
+    <line x1="110" y1="62" x2="150" y2="62" marker-start="url(#f)" marker-end="url(#f)"/>
+    <line x1="92" y1="80" x2="92" y2="110" marker-start="url(#f)" marker-end="url(#f)"/>
+    <line x1="132" y1="75" x2="132" y2="115" marker-start="url(#f)" marker-end="url(#f)"/>
+    <line x1="172" y1="82.5" x2="172" y2="107.5" marker-start="url(#f)" marker-end="url(#f)"/>
+    <polyline points="56,72 64,72 70.5,80.5" marker-end="url(#f)"/>
+    <polyline points="204,74 196,74 189.5,83" marker-end="url(#f)"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="130" y="133.5">120</text>
+    <text x="90" y="60.5">40</text>
+    <text x="130" y="60.5">40</text>
+    <text transform="translate(90.5,95) rotate(-90)">Ø30 h6</text>
+    <text transform="translate(130.5,95) rotate(-90)">Ø40</text>
+    <text transform="translate(170.5,95) rotate(-90)">Ø25</text>
+    <text x="58" y="70.8">1x45°</text>
+    <text x="202" y="72.8">1x45°</text>
+  </g>
+  </g>
+  <text x="20" y="160">Rugosidad general Ra 3,2</text>
+  <text x="20" y="146">Templado y revenido 28-32 HRC</text>
+  <text x="20" y="153">Acabado: pavonado</text>
+
+    <g fill="none" stroke="#000" stroke-width="0.35">
+    <rect x="167" y="165" width="120" height="35"/>
+    <line x1="167" y1="174" x2="287" y2="174"/><line x1="167" y1="183" x2="287" y2="183"/><line x1="167" y1="192" x2="287" y2="192"/>
+    <line x1="227" y1="174" x2="227" y2="200"/><line x1="257" y1="183" x2="257" y2="200"/>
+  </g>
+  <g font-size="3">
+    <text x="170" y="171">EJE DE PRUEBA (DATOS INVENTADOS)</text>
+    <text x="170" y="180">Plano PRB-001</text><text x="230" y="180">Rev. A</text>
+    <text x="170" y="189">Material C45</text><text x="230" y="189">Escala 1:1</text><text x="260" y="189">Hoja 1/1</text>
+    <text x="170" y="198">Tolerancias generales ISO 2768-m</text><text x="230" y="198">2026-12-02</text>
+  </g>
+</svg>

@@ -48,6 +48,10 @@ MESA=f'<figure><div class="mesa" role="img" data-a="pz0" aria-label="{E["pz0"]}"
 PASOS=['1-diseno','2-material','3-utillaje','4-mecanizado','5-inspeccion','6-almacen']
 RUTA=f'<div class="tira" tabindex="0" role="group" data-a="rta" aria-label="{E["rta"]}"><div class="rail">'+''.join(f'<figure>{img(f"usa-{p}.webp",768,432)}<figcaption>{x(f"rt{i}")}</figcaption></figure>' for i,p in enumerate(PASOS))+'</div></div>'
 DEPO=f'<canvas class="fig" id="deposito" role="img" data-a="vl0" aria-label="{E["vl0"]}"></canvas>{x("vl1","p","pie")}'
+COMPARA=f'<figure class="compara"><div class="hojas"><img src="fotos/eje-cliente.svg" width="297" height="210" alt="" loading="lazy" decoding="async"><img class="prov" src="fotos/eje-proveedor.svg" width="297" height="210" alt="" loading="lazy" decoding="async"><i class="raya"></i>{x("cp0")}{x("cp1")}<input type="range" min="0" max="100" value="50" step="1" data-a="cp3" aria-label="{E["cp3"]}"></div>{x("cp2","figcaption")}</figure>'
+EJE=f'<canvas class="fig" id="eje" role="img" data-a="ej0" aria-label="{E["ej0"]}"></canvas>{x("ej1","p","pie")}'
+VORA='<div class="vora"><div class="papel" aria-hidden="true">'+x("vo4","b")+'<i></i><i></i><i style="width:62%"></i>'+x("vo5","p")+'<i></i><i style="width:84%"></i><i></i><i style="width:47%"></i><u></u></div><div class="term"><p class="q">'+x("vo2")+'</p><p class="r">'+x("vo3")+'</p><p class="cita">'+x("vo4")+f'</p><button type="button" data-i="vo6">{E["vo6"]}</button></div></div>'
+usados|={'cp3','ej0','vo6'}
 ROLLO=f'<a class="rollo" href="https://g2004goitia-collab.github.io/explica-tema/" data-a="et" aria-label="{E["et"]}">{img("explica-tema.webp",800,1140)}</a>'
 FLUJO=f'<figure class="flujo"><a class="app" href="{SF}" target="_blank" rel="noopener" tabindex="-1" data-a="fj" aria-label="{E["fj"]}"><canvas class="fig" id="flujo" role="img" data-a="fh" aria-label="{E["fh"]}"></canvas></a><ol>'+''.join(f'<li><button type="button"{" aria-current=step" if not i else ""}>{x(f"c_sf2{i}0","b")}{x(f"c_sf2{i}1")}</button></li>' for i in range(4))+f'</ol>{x("fg","figcaption")}</figure>'
 usados|={'pz0','rta','vl0','et','fh','fc','fi',*(f'f{a}{i}' for a,n in (('a',5),('b',3),('d',2),('e',5),('f',5)) for i in range(n))}
@@ -68,6 +72,8 @@ cuerpo=f'''<header class="barra"><a class="yo" href="#inicio">Guillermo Goitia A
 <div class="usa"><h3>USAgroup</h3><div>{x("c_usa0","p","meta")}{x("c_usa1","p")}</div></div></div>
 {RUTA}<p class="caja pie">{x("rtp")}</p></section>
 <section id="p2"><div class="banda"><div class="caja">{h2(1)}<div class="emp"><h3 class="sfm"><a href="{SF}" target="_blank" rel="noopener">studyflow<i></i></a></h3><a class="bot" href="{SF}" target="_blank" rel="noopener">{x("fj")}</a></div>{x("s2m","p","meta")}{FLUJO}{x("c_sf3","p","pie")}</div></div>
+<div class="caja vellum oni"><div>{x("on","h3","gran")}{x("on0","p","meta")}{x("on1","p")}{EJE}</div>{COMPARA}</div>
+<div class="caja expl rag"><div>{x("vo0","h4")}{x("vo1","p")}{x("onp","p","pie")}</div>{VORA}</div>
 <div class="caja vellum"><div><h3 class="gran">Vellum <small>IndesIAHack 2026</small></h3>{x("c_ve1","p","meta")}{x("c_ve2","p")}{MARCAS}</div><div>{DEPO}</div></div>
 <div class="caja expl"><div><h3><a href="{GH}/explica-tema">explica-tema</a></h3>{x("c_exp","p")}</div>{ROLLO}</div></section>
 <section id="p3"><div class="caja">{h2(2)}<ol class="linea"><li>{x("c_edu10","h3")}{x("c_edu11","p","meta")}</li><li><div class="emp uax">{x("c_edu00","h3")}<img src="fotos/logo-uax.svg" width="90" height="34" alt=""></div>{x("c_edu01","p","meta")}</li></ol>

@@ -1,6 +1,12 @@
 # Textos propios de la portada en 3D (los del CV están en textos.py). Sin primera persona.
 W={}
 W['en']=dict(
+ on='Onistek platform',on0='Private project. The part and the data shown are invented.',
+ on1='The tool the company works with every day: quotes, orders, purchases, invoicing and payments in one place, with agents for the repetitive work. When a customer drawing arrives, it is read, built in 3D and redrawn in English for the supplier, with every dimension checked.',
+ cp=['Customer','Supplier','Customer drawing and supplier drawing of the same part. Move the line to compare them.','Compare the customer drawing with the supplier drawing'],
+ ej=['Test shaft turning in 3D','The same part in 3D, from the values read. It can be turned.'],
+ vo=['Questions to the company documents','Vora, the internal assistant, searches the text of the documents (RAG), answers and cites the document and the page.','What lead time did the supplier give for the test shaft?','4 weeks from order confirmation.','Example quotation.pdf, page 2','Delivery time: 4 weeks from order confirmation.','Ask again'],
+ onp='Supabase (PostgreSQL), Vercel, FreeCAD, Claude and Business Central. Docker to reproduce the CAD environment and to test that backups restore.',
  k1='University study platform with AI agents',k3=['Spanish, French and English','Native, DALF C1 and B2 First'],
  fj='Visit the website',
  fa=['Theory','Exercises','Exams','Notes','Solutions'],fb=['Stress','Bending','Torsion'],fc='Unit',fd=['Why does a wing stall?','As the angle grows, the air separates from the upper surface and the lift drops.'],fe=['M','T','W','T','F'],ff=['Theory','Exercises','Review','Mock','Exam'],
@@ -19,6 +25,12 @@ W['en']=dict(
  otros='Other projects',
  c='Contact')
 W['es']=dict(
+ on='Plataforma de Onistek',on0='Proyecto privado. La pieza y los datos que se ven son inventados.',
+ on1='La herramienta con la que trabaja la empresa cada día: ofertas, pedidos, compras, facturación y cobros en un solo sitio, con agentes para lo repetitivo. Cuando llega el plano de un cliente, se lee, se construye en 3D y se vuelve a dibujar en inglés para el proveedor, con cada cota comprobada.',
+ cp=['Cliente','Proveedor','Plano del cliente y plano para el proveedor de la misma pieza. La línea se mueve para compararlos.','Comparar el plano del cliente con el del proveedor'],
+ ej=['Eje de prueba girando en 3D','La misma pieza en 3D, a partir de los datos leídos. Se puede girar.'],
+ vo=['Preguntas a los documentos de la empresa','Vora, el asistente interno, busca en el texto de los documentos (RAG), responde y cita el documento y la página.','¿Qué plazo dio el proveedor para el eje de prueba?','4 semanas desde la confirmación del pedido.','Oferta de ejemplo.pdf, página 2','Plazo de entrega: 4 semanas desde la confirmación del pedido.','Preguntar otra vez'],
+ onp='Supabase (PostgreSQL), Vercel, FreeCAD, Claude y Business Central. Docker para reproducir el entorno de CAD y probar que las copias de seguridad se restauran.',
  k1='Plataforma de estudio universitario con agentes de IA',k3=['Español, francés e inglés','Nativo, DALF C1 y B2 First'],
  fj='Ver la web',
  fa=['Teoría','Ejercicios','Exámenes','Apuntes','Soluciones'],fb=['Esfuerzos','Flexión','Torsión'],fc='Tema',fd=['¿Por qué entra en pérdida un ala?','Al subir el ángulo, el aire se despega de la cara superior y la sustentación cae.'],fe=['L','M','X','J','V'],ff=['Teoría','Ejercicios','Repaso','Simulacro','Examen'],
@@ -37,6 +49,12 @@ W['es']=dict(
  otros='Otros proyectos',
  c='Contacto')
 W['fr']=dict(
+ on='Plateforme Onistek',on0='Projet privé. La pièce et les données affichées sont inventées.',
+ on1='L’outil de travail quotidien de l’entreprise : offres, commandes, achats, factures et paiements au même endroit, avec des agents pour les tâches répétitives. Quand le plan d’un client arrive, il est lu, construit en 3D et redessiné en anglais pour le fournisseur, chaque cote étant vérifiée.',
+ cp=['Client','Fournisseur','Plan du client et plan pour le fournisseur de la même pièce. La ligne se déplace pour les comparer.','Comparer le plan du client avec celui du fournisseur'],
+ ej=['Arbre d’essai en rotation 3D','La même pièce en 3D, à partir des données lues. Elle peut être tournée.'],
+ vo=['Questions aux documents de l’entreprise','Vora, l’assistant interne, cherche dans le texte des documents (RAG), répond et cite le document et la page.','Quel délai le fournisseur a-t-il donné pour l’arbre d’essai ?','4 semaines à partir de la confirmation de commande.','Offre d’exemple.pdf, page 2','Délai de livraison : 4 semaines à partir de la confirmation de commande.','Reposer la question'],
+ onp='Supabase (PostgreSQL), Vercel, FreeCAD, Claude et Business Central. Docker pour reproduire l’environnement CAO et vérifier la restauration des sauvegardes.',
  k1='Plateforme d’étude universitaire avec agents d’IA',k3=['Espagnol, français et anglais','Langue maternelle, DALF C1 et B2 First'],
  fj='Voir le site',
  fa=['Théorie','Exercices','Examens','Fiches','Corrigés'],fb=['Contraintes','Flexion','Torsion'],fc='Thème',fd=['Pourquoi une aile décroche-t-elle ?','Quand l’angle augmente, l’air se décolle de la face supérieure et la portance chute.'],fe=['L','M','M','J','V'],ff=['Théorie','Exercices','Révision','Annales','Examen'],
