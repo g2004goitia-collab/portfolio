@@ -3,7 +3,7 @@ WEB=('https://www.linkedin.com/in/guillermo-goitia-ango%C3%B1a-659589122/','link
 T={}
 T['en']=dict(
  titulo='Guillermo Goitia Angoña, CV',
- rol=['Aerospace Engineering student.','New Project Development at Onistek.'], ciudad='Madrid, Spain',
+ rol=['Aerospace Engineering','Software Developer'], ciudad='Madrid, Spain',
  alt='Exploded mechanical assembly: orange gear, ball bearing, bladed wheel, splined shaft and nut',
  sec=['Experience','Projects','Education','Skills','Languages'],
  lead='Aerospace Engineering degree in progress and self-taught software skills, applied to the manufacture of mechanical parts: drawing reading, quoting and process automation.',
@@ -29,7 +29,7 @@ T['en']=dict(
  bal=('Club basketball','Club Loyola Indautxu, 2018 – 2022.'))
 T['es']=dict(
  titulo='Guillermo Goitia Angoña, CV',
- rol=['Estudiante de Ingeniería Aeroespacial.','Nuevos Proyectos en Onistek.'], ciudad='Madrid',
+ rol=['Ingeniería Aeroespacial','Desarrollador de software'], ciudad='Madrid',
  alt='Conjunto mecánico explosionado: engranaje naranja, rodamiento de bolas, rodete de álabes, eje estriado y tuerca',
  sec=['Experiencia','Proyectos','Formación','Competencias','Idiomas'],
  lead='Ingeniería Aeroespacial en curso y formación autodidacta en software, aplicadas a la fabricación de piezas mecánicas: lectura de planos, cotización y automatización de procesos.',
@@ -55,7 +55,7 @@ T['es']=dict(
  bal=('Baloncesto federado','Club Loyola Indautxu, 2018 – 2022.'))
 T['fr']=dict(
  titulo='Guillermo Goitia Angoña, CV',
- rol=['Études d’ingénierie aérospatiale.','Nouveaux projets chez Onistek.'], ciudad='Madrid, Espagne',
+ rol=['Ingénierie aérospatiale','Développeur logiciel'], ciudad='Madrid, Espagne',
  alt='Ensemble mécanique éclaté : engrenage orange, roulement à billes, roue à aubes, arbre cannelé et écrou',
  sec=['Expérience','Projets','Formation','Compétences','Langues'],
  lead='Cursus d’ingénierie aérospatiale en cours et formation autodidacte en logiciel, appliqués à la fabrication de pièces mécaniques : lecture de plans, chiffrage et automatisation des processus.',

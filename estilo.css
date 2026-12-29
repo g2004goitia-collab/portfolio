@@ -78,7 +78,7 @@ h3 small{font-size:.84em;font-weight:400;color:var(--mid)}
  body{font-size:9pt;line-height:1.38}
  .hero{max-width:none;padding:14mm 16mm 0;flex-wrap:nowrap;gap:6mm}
  .id{flex:none;white-space:nowrap}h1{font-size:22pt}h1 br{display:none}
- .role{font-size:9pt;margin-top:.6em;line-height:1.4}.role br{display:none}
+ .role{font-size:9pt;margin-top:.6em;line-height:1.4}
  .contact{font-size:8.4pt;line-height:1.5}.contact a{white-space:nowrap}
  .sheet{max-width:none;padding:5mm 16mm 0}
  .lead{font-size:10.6pt;line-height:1.36;letter-spacing:-.008em;font-weight:400;max-width:none;margin-bottom:6mm}
