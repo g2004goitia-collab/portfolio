@@ -27,6 +27,7 @@ Website: https://g2004goitia-collab.github.io/portfolio/ · [LinkedIn](https://w
 | `js/` | Bundled scripts, built with `npm run build` in `web/` |
 | `generar.py`, `estilo.css` | Build `cv.html`, the one-page CV |
 | `hacer-pdf.sh` | Rebuilds the pages and the three PDFs (needs Google Chrome and `pdfinfo`) |
+| `hacer-portada.sh` | Rebuilds `portada.jpg`, the link preview image, from `render/portada.html` |
 | `servir.sh` | Rebuilds everything and serves it at `localhost:3300` |
 | `render/piezas.py` | CAD model of the parts (build123d), exported to STL |
 | `render/glb.py` | STL to GLB with baked ambient occlusion (Blender) |

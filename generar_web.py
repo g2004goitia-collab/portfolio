@@ -89,7 +89,7 @@ open('index.html','w').write(f'''<!DOCTYPE html>
 <meta name="description" content="{desc}">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="canonical" href="{SITIO}">
-<meta property="og:type" content="profile"><meta property="og:title" content="Guillermo Goitia Angoña"><meta property="og:description" content="{desc}"><meta property="og:url" content="{SITIO}"><meta property="og:image" content="{SITIO}portada.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="profile"><meta property="og:title" content="Guillermo Goitia Angoña"><meta property="og:description" content="{desc}"><meta property="og:url" content="{SITIO}"><meta property="og:image" content="{SITIO}{ver("portada.jpg")}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Guillermo Goitia Angoña"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%23f4500f' stroke-width='8' stroke-dasharray='5.76 2.88'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='%23f4500f' stroke-width='5'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Hanken+Grotesk:wght@400..700&family=Caveat:wght@600&display=swap">
