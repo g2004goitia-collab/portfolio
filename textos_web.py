@@ -1,6 +1,7 @@
 # Textos propios de la portada en 3D (los del CV están en textos.py). Sin primera persona.
 W={}
 W['en']=dict(
+ k1='University study platform with AI agents',k3=['Spanish, French and English','Native, DALF C1 and B2 First'],
  fj='Visit the website',
  fa=['Theory','Exercises','Exams','Notes','Solutions'],fb=['Stress','Bending','Torsion'],fc='Unit',fd=['Why does a wing stall?','As the angle grows, the air separates from the upper surface and the lift drops.'],fe=['M','T','W','T','F'],ff=['Theory','Exercises','Review','Mock','Exam'],
  fg='Example made for this page with the four functions of StudyFlow.',fh='StudyFlow: scattered documents sorted by unit, the tutor answering a question, the study week and a handwritten correction',fi='lift',
@@ -8,16 +9,17 @@ W['en']=dict(
  rt=['Design','Raw material','Tool setting','Machining','Optical inspection','Storage'],rta='Manufacturing route at USA Group',rtp='From the drawing to the warehouse. Photos: USA Group.',
  vl=['Drawing of a vessel that lifts into a 3D model','Example vessel: the drawing lifts into a model and each value stays attached to its place. It can be turned.'],
  gt=['Guitar tablature moving over six strings','The strings can be played.'],et='Page made with explica-tema: Hooke’s law in three layers, with an interactive lab',
- cv='CV in PDF',mail='Email',idioma='Language',indice='Parts',
- h=['Experience','Projects','Education','Skills','Languages','Contact'],
+ cv='CV in PDF',mail='Email',idioma='Language',indice='Index',
+ h=['Experience','Projects','Education and skills','Languages','Contact'],
  s1='Onistek',s1m='New Project Development, Jan 2026 – present',
  s1p='Mechanical parts made to drawing, from the customer’s PDF to the supplier’s price. Development of the software that reads the drawings, prepares the quotes and follows each order.',
  d1='Reading a drawing',d1p='How the drawing reader works, shown with the orange gear on this page.',d1b='Read the drawing',d1r='Read again',
  f=['Teeth','Module','Helix angle','Outside diameter','Bore','Keyway','Face width','Holes','Material'],f9='Not on the drawing. To ask before quoting.',dalt='Drawing of the gear: front view and section with dimensions',
  s2='StudyFlow',s2m='University study platform with AI agents, built by a team of two. 2026 – present',
  otros='Other projects',
- s5p='The whole page is available in all three.',c='Contact')
+ c='Contact')
 W['es']=dict(
+ k1='Plataforma de estudio universitario con agentes de IA',k3=['Español, francés e inglés','Nativo, DALF C1 y B2 First'],
  fj='Ver la web',
  fa=['Teoría','Ejercicios','Exámenes','Apuntes','Soluciones'],fb=['Esfuerzos','Flexión','Torsión'],fc='Tema',fd=['¿Por qué entra en pérdida un ala?','Al subir el ángulo, el aire se despega de la cara superior y la sustentación cae.'],fe=['L','M','X','J','V'],ff=['Teoría','Ejercicios','Repaso','Simulacro','Examen'],
  fg='Ejemplo hecho para esta página con las cuatro funciones de StudyFlow.',fh='StudyFlow: documentos sueltos que se ordenan por temas, el tutor que responde a una duda, la semana de estudio y una corrección a mano',fi='sustentación',
@@ -25,16 +27,17 @@ W['es']=dict(
  rt=['Diseño','Materia prima','Reglaje de útiles','Mecanizado','Inspección óptica','Almacén'],rta='Ruta de fabricación en USA Group',rtp='Del plano al almacén. Fotos: USA Group.',
  vl=['Plano de un depósito que se levanta hasta ser un modelo 3D','Depósito de ejemplo: el plano se levanta hasta ser un modelo y cada dato sigue unido a su sitio. Se puede girar.'],
  gt=['Tablatura de guitarra que avanza sobre seis cuerdas','Las cuerdas se pueden tocar.'],et='Página hecha con explica-tema: la ley de Hooke en tres capas, con un laboratorio interactivo',
- cv='CV en PDF',mail='Correo',idioma='Idioma',indice='Piezas',
- h=['Experiencia','Proyectos','Formación','Competencias','Idiomas','Contacto'],
+ cv='CV en PDF',mail='Correo',idioma='Idioma',indice='Índice',
+ h=['Experiencia','Proyectos','Formación y competencias','Idiomas','Contacto'],
  s1='Onistek',s1m='Desarrollo de Nuevos Proyectos, enero de 2026 – actualidad',
  s1p='Piezas mecánicas bajo plano, desde el PDF del cliente hasta el precio del proveedor. Desarrollo del software que lee los planos, prepara las ofertas y sigue cada pedido.',
  d1='Lectura de un plano',d1p='Cómo trabaja el lector de planos, con el engranaje naranja de esta página.',d1b='Leer el plano',d1r='Leer otra vez',
  f=['Dientes','Módulo','Ángulo de hélice','Diámetro exterior','Agujero','Chavetero','Ancho','Taladros','Material'],f9='No está en el plano. Hay que pedirlo antes de cotizar.',dalt='Plano del engranaje: vista frontal y sección acotadas',
  s2='StudyFlow',s2m='Plataforma de estudio universitario con agentes de IA, desarrollada en equipo de dos. 2026 – actualidad',
  otros='Otros proyectos',
- s5p='La página entera está en los tres.',c='Contacto')
+ c='Contacto')
 W['fr']=dict(
+ k1='Plateforme d’étude universitaire avec agents d’IA',k3=['Espagnol, français et anglais','Langue maternelle, DALF C1 et B2 First'],
  fj='Voir le site',
  fa=['Théorie','Exercices','Examens','Fiches','Corrigés'],fb=['Contraintes','Flexion','Torsion'],fc='Thème',fd=['Pourquoi une aile décroche-t-elle ?','Quand l’angle augmente, l’air se décolle de la face supérieure et la portance chute.'],fe=['L','M','M','J','V'],ff=['Théorie','Exercices','Révision','Annales','Examen'],
  fg='Exemple réalisé pour cette page avec les quatre fonctions de StudyFlow.',fh='StudyFlow : documents épars classés par thème, le tuteur qui répond à une question, la semaine d’étude et une correction à la main',fi='portance',
@@ -42,12 +45,12 @@ W['fr']=dict(
  rt=['Conception','Matière première','Réglage des outils','Usinage','Contrôle optique','Stockage'],rta='Parcours de fabrication chez USA Group',rtp='Du plan à l’entrepôt. Photos : USA Group.',
  vl=['Plan d’un réservoir qui se relève en modèle 3D','Réservoir d’exemple : le plan se relève en modèle et chaque donnée reste liée à sa place. Il peut être tourné.'],
  gt=['Tablature de guitare défilant sur six cordes','Les cordes peuvent être jouées.'],et='Page réalisée avec explica-tema : la loi de Hooke en trois niveaux, avec un laboratoire interactif',
- cv='CV en PDF',mail='E-mail',idioma='Langue',indice='Pièces',
- h=['Expérience','Projets','Formation','Compétences','Langues','Contact'],
+ cv='CV en PDF',mail='E-mail',idioma='Langue',indice='Sommaire',
+ h=['Expérience','Projets','Formation et compétences','Langues','Contact'],
  s1='Onistek',s1m='Développement de nouveaux projets, janvier 2026 – aujourd’hui',
  s1p='Pièces mécaniques sur plan, du PDF du client au prix du fournisseur. Développement du logiciel qui lit les plans, prépare les offres et suit chaque commande.',
  d1='Lecture d’un plan',d1p='Le fonctionnement du lecteur de plans, avec l’engrenage orange de cette page.',d1b='Lire le plan',d1r='Relire',
  f=['Dents','Module','Angle d’hélice','Diamètre extérieur','Alésage','Rainure de clavette','Largeur','Perçages','Matière'],f9='Absente du plan. À demander avant de chiffrer.',dalt='Plan de l’engrenage : vue de face et coupe cotées',
  s2='StudyFlow',s2m='Plateforme d’étude universitaire avec agents d’IA, développée à deux. 2026 – aujourd’hui',
  otros='Autres projets',
- s5p='Toute la page existe dans les trois.',c='Contact')
+ c='Contact')

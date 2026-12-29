@@ -9,14 +9,13 @@
 <meta property="og:title" content="Guillermo Goitia Angoña">
 <meta property="og:description" content="Aerospace Engineering degree in progress and self-taught software skills, applied to the manufacture of mechanical parts: drawing reading, quoting and process automation.">
 <meta property="og:url" content="https://g2004goitia-collab.github.io/portfolio/cv.html">
-<meta property="og:image" content="https://g2004goitia-collab.github.io/portfolio/portada.jpg">
-<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%23f4500f' stroke-width='8' stroke-dasharray='5.76 2.88'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='%23f4500f' stroke-width='5'/%3E%3C/svg%3E">
-<meta name="claude:search" content="CV of Guillermo Goitia Angoña, Aerospace Engineering student, in English (default), Spanish and French with a language switch. Currículum en inglés, español y francés; CV en anglais, espagnol et français. Experience at Onistek and USAgroup, StudyFlow as main project, Vellum, education, skills and languages, LinkedIn and GitHub links. The cover is a 3D render of an exploded mechanical assembly whose numbered parts link to each section. Resume, portfolio de una página.">
+<meta name="claude:search" content="CV of Guillermo Goitia Angoña, Aerospace Engineering student, in English (default), Spanish and French with a language switch. Currículum en inglés, español y francés; CV en anglais, espagnol et français. Experience at Onistek and USAgroup, StudyFlow as main project, Vellum, education, skills and languages, LinkedIn and GitHub links. Resume, portfolio de una página.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Hanken+Grotesk:wght@400..700&display=swap">
 <style>
-:root{color-scheme:light;--paper:#fff;--ink:#14171a;--mid:#5b6267;--line:#d8dbdd;--hot:#f4500f;--g:clamp(18px,4.2vw,56px)}
+:root{color-scheme:light;--paper:#fff;--ink:#14171a;--mid:#5b6267;--line:#d8dbdd;--hot:#14171a;--g:clamp(18px,4.2vw,56px)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:20px;background:var(--paper)}
 body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.52 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip;-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -27,25 +26,14 @@ a:hover{text-decoration-color:var(--hot)}
 :focus-visible{outline:2px solid var(--hot);outline-offset:3px;border-radius:2px}
 h1,h2{font-family:Archivo,sans-serif;font-stretch:110%}
 
-/* portada */
-.hero{position:relative;max-width:1400px;margin:auto;container-type:inline-size;background:#e4e7e9;overflow:clip}
-.hero img{display:block;width:100%;height:auto;aspect-ratio:2400/1260;object-fit:cover}
-.pic{position:relative}
-.id{position:absolute;z-index:1;left:var(--g);top:clamp(20px,4cqw,56px)}
-h1{font-size:4.9cqw;line-height:.98;font-weight:680;letter-spacing:-.035em}
-.role{margin-top:1.1em;font-size:clamp(13px,1.35cqw,19px);line-height:1.42;color:#41474c}
-.contact{position:absolute;z-index:1;right:var(--g);top:clamp(16px,3.9cqw,56px);font-size:clamp(13px,1.2cqw,17px);line-height:1.55;text-align:right}
+/* cabecera: nombre a la izquierda, contacto a la derecha */
+.hero{max-width:1400px;margin:auto;padding:clamp(28px,4.4vw,60px) var(--g) 0;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:18px 40px}
+h1{font-size:clamp(38px,4.6vw,64px);line-height:1;font-weight:680;letter-spacing:-.035em}
+.role{margin-top:.8em;font-size:clamp(16px,1.35vw,19px);line-height:1.42;color:#41474c}
+.contact{font-size:15.5px;line-height:1.6;text-align:right}
 .contact p>*+*{margin-left:1.3em}.contact p>br+*{margin-left:0}
 .contact a{text-decoration-color:transparent}
-.contact a:hover{text-decoration-color:var(--hot)}
-
-/* etiquetas: un hilo vertical desde cada pieza hasta la línea base */
-.tag{position:absolute;left:calc(var(--x)*1%);top:calc(var(--y)*1%);height:calc((95 - var(--y))*1%);padding-left:9px;display:flex;align-items:end;text-decoration:none;font-size:clamp(13px,1.32cqw,19px);line-height:1.2;font-weight:600;white-space:nowrap;transition:color .2s}
-.tag::before{content:"";position:absolute;left:0;top:0;bottom:0;width:1px;background:linear-gradient(#14171acc,#14171a55 60%,#14171a88)}
-.tag::after{content:"";position:absolute;left:-3px;top:-3px;width:7px;height:7px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 2px #ffffffb0;transition:background .2s,transform .2s}
-.tag i{display:block;font-style:normal;font-weight:500;color:#52595e;font-size:.9em}
-.tag:hover::after,.tag:focus-visible::after{background:var(--hot);transform:scale(1.5)}
-.tag:first-of-type i{color:#c23a00}
+.contact a:hover{text-decoration-color:var(--ink)}
 
 .doc[hidden]{display:none}
 .langs{display:flex;justify-content:end;gap:6px;margin:6px -5px 0 0}
@@ -58,8 +46,6 @@ h1{font-size:4.9cqw;line-height:.98;font-weight:680;letter-spacing:-.035em}
 .cols{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:0 clamp(40px,6vw,84px)}
 section+section{margin-top:clamp(40px,4.6vw,60px)}
 h2{font-size:27px;line-height:1.1;font-weight:660;letter-spacing:-.028em;display:flex;align-items:baseline;gap:.5em;padding-bottom:13px;border-bottom:1px solid var(--ink);margin-bottom:20px}
-h2 i{font:500 15px/1 "Hanken Grotesk",sans-serif;letter-spacing:0;color:var(--mid);min-width:.8em}
-section:first-child h2 i.hot{color:var(--hot);font-weight:700}
 .job{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 20px}
 h3{font-size:18.5px;line-height:1.3;font-weight:680;letter-spacing:-.008em}
 .meta{color:var(--mid);font-size:15px}
@@ -94,107 +80,73 @@ h3 small{font-size:.84em;font-weight:400;color:var(--mid)}
  .cols{grid-template-columns:minmax(0,1fr)}
  .cols>div+div>section:first-child{margin-top:46px}
 }
-@media screen and (min-width:1401px){
- .hero{overflow:visible;box-shadow:0 0 0 100vmax #e4e7e9;clip-path:inset(0 -100vmax)}
- .hero img{-webkit-mask-image:linear-gradient(90deg,#0000,#000 5%,#000 88%,#0000);mask-image:linear-gradient(90deg,#0000,#000 5%,#000 88%,#0000)}
-}
-@media screen and (max-width:1000px){
- .hero{display:grid;grid-template-columns:1fr auto}
- .id,.contact{position:relative;inset:auto;padding:26px var(--g) 0}
- .contact p{display:grid;justify-items:end}.contact p>*+*{margin-left:0}.contact br{display:none}
- .pic{grid-column:1/-1;margin-top:-6vw}
- .tag:first-of-type{--x:19.4!important;--y:79!important}
- .hero img{-webkit-mask-image:linear-gradient(#0000,#000 22%);mask-image:linear-gradient(#0000,#000 22%)}
-}
 @media screen and (max-width:700px){
- .hero{grid-template-columns:minmax(0,1fr)}
- .contact{padding-top:0}
- .id{padding-top:58px}
- .langs{position:absolute;z-index:2;margin:0;top:8px;left:calc(var(--g) - 11px);gap:0}.langs .pdf{font-size:15px;line-height:30px;padding:7px 10px}.langs button{font-size:15px;min-width:44px;min-height:44px;padding:0 10px;border:0}.langs [aria-pressed=true]{text-decoration:underline;text-decoration-color:var(--hot);text-decoration-thickness:2px;text-underline-offset:6px}
- h1{font-size:12.4vw}
- .role{font-size:16px;margin-top:.8em}
- .contact{position:static;text-align:left;font-size:max(13px,3.6vw);margin:14px 0 0}.contact p{justify-items:start;gap:5px}
- .pic{margin-top:-3vw}
- .hero img{aspect-ratio:1080/1360}
- .tag{left:calc(var(--mx)*1%);top:calc(var(--my)*1%);height:auto;width:auto;padding:0 0 0 calc(var(--ml)*1cqw + 8px);transform:translateY(-50%);font-size:16px;align-items:center;min-height:44px}
- .tag::before{top:50%;bottom:auto;width:calc(var(--ml)*1cqw);height:1px;background:#14171a99}
- .tag::after{top:calc(50% - 3px)}
- .tag.l{left:auto;right:calc(100% - var(--mx)*1%);padding:0 calc(var(--ml)*1cqw + 8px) 0 0;text-align:right}
- .tag.l::before{left:auto;right:0}.tag.l::after{left:auto;right:-3px}
+ .hero{display:block;padding-top:16px}.id{margin-top:14px}
+ .contact{text-align:left;margin-top:14px}.contact p{display:grid;gap:6px;overflow-wrap:anywhere}.contact p>*+*{margin-left:0}.contact br{display:none}
+ .langs{justify-content:start;margin-top:10px}.langs button,.langs .pdf{min-width:44px;min-height:44px;display:grid;place-items:center}
  .duo{grid-template-columns:minmax(0,1fr);gap:16px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
 @page{size:A4;margin:0}
 @media print{
+ :root{--g:16mm}
  .langs{display:none}
- .star h3{font-size:12.5pt}.star .duo{margin-top:4pt}.star .stack{margin-top:4pt;font-size:8pt}
- .minor{margin-top:6pt;padding-top:5pt;border-top-width:.5pt}
- :root{--g:13mm}
- .hero{max-width:none}
- .id{top:10mm}.contact{top:9.4mm}
- h1{font-size:28.5pt}
- .role{font-size:8.6pt;margin-top:.9em;line-height:1.38}
- .contact{font-size:8.4pt;line-height:1.5}
- .tag{font-size:8.6pt;padding-left:5pt}.tag::after{width:4pt;height:4pt;left:-1.6pt;top:-2pt;box-shadow:0 0 0 1pt #ffffffb0}
- body{font-size:8.05pt;line-height:1.32}
- .hero img{aspect-ratio:2400/1170;object-position:top}
- .tag{top:calc(var(--y)*1.077%);height:calc((95.5 - var(--y)*1.077)*1%)}
- .sheet{max-width:none;padding:5mm 13mm 0}
- .lead{font-size:11.6pt;line-height:1.27;max-width:none;margin-bottom:4.6mm}
- .cols{grid-template-columns:minmax(0,1.72fr) minmax(0,1fr);gap:0 8mm}
- section+section{margin-top:4mm}
- h2{font-size:13pt;padding-bottom:3pt;margin-bottom:5pt;border-bottom-width:.6pt}
- h2 i{font-size:8.4pt}
- h3{font-size:9.6pt}
- .meta,.lang span{font-size:8pt}
- article+article{margin-top:6pt}
- .duo{gap:5pt 14pt;margin-top:5pt}
+ body{font-size:9pt;line-height:1.38}
+ .hero{max-width:none;padding:14mm 16mm 0;flex-wrap:nowrap;gap:6mm}
+ .id{flex:none;white-space:nowrap}h1{font-size:22pt}h1 br{display:none}
+ .role{font-size:9pt;margin-top:.6em;line-height:1.4}.role br{display:none}
+ .contact{font-size:8.4pt;line-height:1.5}.contact a{white-space:nowrap}
+ .sheet{max-width:none;padding:5mm 16mm 0}
+ .lead{font-size:10.6pt;line-height:1.36;letter-spacing:-.008em;font-weight:400;max-width:none;margin-bottom:6mm}
+ .cols{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:0 9mm}
+ section+section{margin-top:6mm}
+ h2{font-size:12.5pt;padding-bottom:3pt;margin-bottom:6pt;border-bottom-width:.6pt}
+ h3{font-size:10.2pt}
+ .star h3{font-size:10.2pt;font-family:inherit;font-stretch:100%;letter-spacing:-.008em}.star .duo{margin-top:6pt}.star .stack{margin-top:6pt;font-size:8.6pt}
+ .meta,.lang span{font-size:8.6pt}
+ article+article{margin-top:9pt}
+ .minor{margin-top:8pt;padding-top:7pt;border-top-width:.5pt}
+ .duo{gap:7pt 14pt;margin-top:6pt}
  .txt{margin-top:3pt;max-width:none}
- .run{gap:3pt;margin-top:6pt;padding-top:5pt;border-top-width:.5pt}
- .sk{margin-top:0}.sk div{padding:1.7pt 0;border:0;line-height:1.3}
+ .run{gap:4pt;margin-top:8pt;padding-top:7pt;border-top-width:.5pt}.run a{text-decoration:none}
+ .sk{margin-top:1pt}.sk div{padding:2.2pt 0;border:0;line-height:1.36}
  .sk dt,.sk dd{display:inline}.sk dt::after{content:"."}
- .lang{grid-template-columns:1fr 1fr;gap:5pt 14pt}.lang>p{grid-column:1/-1}.lang p{gap:3pt}.lang span{white-space:nowrap}.run a{text-decoration:none}.scale{font-size:6.8pt;margin-top:3pt;gap:1.5pt}.scale s{border-top-width:2.6pt;padding-top:3pt}
- .sport{margin-top:5pt;padding-top:4pt;border-top-width:.5pt}
+ .lang{grid-template-columns:1fr 1fr;gap:7pt 14pt}.lang>p{grid-column:1/-1}.lang p{gap:4pt}.lang span{white-space:nowrap}.lang div span{font-size:7.6pt}
+ .scale{font-size:7pt;margin-top:3pt;gap:1.5pt}.scale s{border-top-width:2pt;padding-top:3pt}
+ .sport{margin-top:7pt;padding-top:6pt;border-top-width:.5pt}
 }
 </style>
 </head>
 <body>
 <div class="doc" lang="en" data-title="Guillermo Goitia Angoña, CV">
 <header class="hero">
-<div class="id"><h1>Guillermo<br>Goitia Angoña</h1><p class="role">Aerospace Engineering student.<br>New Project Development at Onistek.</p></div>
+<div class="id"><h1>Guillermo <br>Goitia Angoña</h1><p class="role">Aerospace Engineering student. <br>New Project Development at Onistek.</p></div>
 <div class="contact"><p><a href="mailto:g2004goitia@gmail.com">g2004goitia@gmail.com</a> <span>Madrid, Spain</span><br><a href="https://www.linkedin.com/in/guillermo-goitia-ango%C3%B1a-659589122/">linkedin.com/in/guillermo-goitia-angoña-659589122</a> <a href="https://github.com/g2004goitia-collab">github.com/g2004goitia-collab</a></p></div>
-<div class="pic"><picture><source media="screen and (max-width:700px)" srcset="despiece-v.webp"><img src="despiece.webp" width="2400" height="1260" alt="Exploded mechanical assembly: orange gear, ball bearing, bladed wheel, splined shaft and nut"></picture>
-<a class="tag" href="#en-1" style="--x:21.3;--y:75;--mx:36.5;--my:80.5;--ml:15"><span><i>1</i>Experience</span></a>
-<a class="tag" href="#en-2" style="--x:31.2;--y:66;--mx:41.5;--my:70.5;--ml:18"><span><i>2</i>Projects</span></a>
-<a class="tag" href="#en-3" style="--x:42.6;--y:68;--mx:54.5;--my:59.5;--ml:12"><span><i>3</i>Education</span></a>
-<a class="tag l" href="#en-4" style="--x:62;--y:43;--mx:50;--my:41;--ml:10"><span><i>4</i>Skills</span></a>
-<a class="tag l" href="#en-5" style="--x:79.6;--y:30;--mx:69;--my:20.5;--ml:14"><span><i>5</i>Languages</span></a>
-</div>
 </header>
 <main class="sheet">
 <p class="lead">Aerospace Engineering degree in progress and self-taught software skills, applied to the manufacture of mechanical parts: drawing reading, quoting and process automation.</p>
 <div class="cols">
 <div>
-<section id="en-1"><h2><i class=hot>1</i>Experience</h2>
+<section id="en-1"><h2>Experience</h2>
 <article><div class="job"><h3>Onistek (Jamaguipa, S.L.)</h3><p class="meta">Bizkaia, Jan 2026 – present</p></div><p class="meta">New Project Development. Mechanical parts made to drawing.</p><div class="duo"><p><b>Internal platform development</b> Single system for customers, quotes, orders, deadlines, invoicing and payments, synchronised with the ERP (Business Central). In daily use.</p><p><b>AI drawing reader</b> Extraction of material, dimensions, tolerances and treatments from PDF, with missing data flagged and human review before any price request.</p><p><b>Automation with agents</b> Email triage, logging of requests for quotation, TicketBAI invoices and alerts on deliveries at risk.</p><p><b>Quoting and new business</b> Requests for quotation and technical sheets from customer drawings. Business development support in Spain and Europe.</p></div></article>
 <article><div class="job"><h3>USAgroup</h3><p class="meta">Internship, Jun – Jul 2025</p></div><p class="txt">Ermua (Bizkaia). First contact with industrial production processes.</p></article>
 </section>
-<section id="en-2"><h2><i>2</i>Projects</h2>
+<section id="en-2"><h2>Projects</h2>
 <article class="star"><div class="job"><h3>StudyFlow</h3><p class="meta">2026 – present</p></div><p class="meta">University study platform with AI agents, built by a team of two</p><div class="duo"><p><b>Study material</b> Course documents read, sorted by syllabus and turned into notes and worked solutions.</p><p><b>Private tutor (LITS)</b> Conversational agent with access to the syllabus, tasks and progress of each student.</p><p><b>Planning</b> Calendar, day-by-day task list and automatic study routines.</p><p><b>Handwritten notebook</b> Synchronised notes where the tutor can also write by hand on the page.</p></div><p class="stack">Supabase (PostgreSQL, pgvector), Edge Functions and Python agents.</p></article>
 <article class="minor"><div class="job"><h3>Vellum, IndesIAHack 2026</h3><p class="meta">November 2026</p></div><p class="meta">Técnicas Reunidas challenge, team of five</p><p class="txt">Conversion of PDF drawings of process equipment into IFC4 3D models, with every value linked to its place on the drawing: 18 of 20 drawings converted. Work focused on the rule-based data extractor and the web dashboard.</p></article>
-<div class="run"><p><b>TabAI.</b> Web app for guitar tablature with automatic note detection.</p><p><b><a href="https://github.com/g2004goitia-collab/explica-tema">explica-tema</a>.</b> Public Claude Code skill that turns technical theory into an explained version, with figures and interactive labs.</p></div>
+<div class="run"><p><b><a href="https://github.com/g2004goitia-collab/explica-tema">explica-tema</a>.</b> Public Claude Code skill that turns technical theory into an explained version, with figures and interactive labs.</p></div>
 </section>
 </div>
 <div>
-<section id="en-3"><h2><i>3</i>Education</h2>
+<section id="en-3"><h2>Education</h2>
 <article><h3>Bachelor’s Degree in Aerospace Engineering</h3><p class="meta">Universidad Alfonso X el Sabio, 2023 – present</p></article><article><h3>French Baccalauréat</h3><p class="meta">Lycée Français de Bilbao, ages 6 to 18</p></article>
 </section>
-<section id="en-4"><h2><i>4</i>Skills</h2>
+<section id="en-4"><h2>Skills</h2>
 <article><h3>Aerospace engineering</h3><dl class="sk"><div><dt>Structures</dt> <dd>Elasticity and strength of materials: beams, frames, bending and torsion</dd></div><div><dt>Aeronautical materials</dt> <dd>Alloys, composites, heat treatment and corrosion</dd></div><div><dt>Thermodynamics and fluids</dt> <dd>Cycles, heat transfer and fluid mechanics</dd></div><div><dt>Mechanics</dt> <dd>Kinematics, dynamics and rigid bodies</dd></div><div><dt>Testing</dt> <dd>Strain gauges in tension and bending</dd></div><div><dt>Design</dt> <dd>CATIA, parametric FreeCAD, standardised drawings, STEP and IFC</dd></div></dl></article>
-<article><h3>Software and AI <small>(self-taught)</small></h3><dl class="sk"><div><dt>Programming</dt> <dd>Python (NumPy), JavaScript, SQL, Supabase (PostgreSQL), Next.js, FastAPI, Databricks</dd></div><div><dt>AI and automation</dt> <dd>Claude Code, agents, structured document extraction, MCP, n8n</dd></div><div><dt>Tools</dt> <dd>Git and GitHub, Linux, Microsoft 365</dd></div></dl></article>
+<article><h3>Software and AI <small>(self-taught)</small></h3><dl class="sk"><div><dt>Programming</dt> <dd>Python (NumPy), JavaScript, SQL, Next.js, FastAPI, Databricks</dd></div><div><dt>AI and automation</dt> <dd>AI agents, retrieval-augmented generation (RAG), structured data extraction from documents, human review, process automation</dd></div><div><dt>Tools</dt> <dd>Claude Code, MCP, Supabase (PostgreSQL), Docker, Git and GitHub, Linux, Microsoft 365</dd></div></dl></article>
 </section>
-<section id="en-5"><h2><i>5</i>Languages</h2>
+<section id="en-5"><h2>Languages</h2>
 <div class="lang"><p><b>Spanish</b> <span>Native</span></p>
 <div><p><b>French</b> <span>DALF C1, 2022</span></p><div class="scale" role="img" aria-label="Level C1 on the A1 to C2 scale"><s class="y">A1</s><s class="y">A2</s><s class="y">B1</s><s class="y">B2</s><s class="z">C1</s><s class="">C2</s></div></div>
 <div><p><b>English</b> <span>B2 First, 2021</span></p><div class="scale" role="img" aria-label="Level B2 on the A1 to C2 scale"><s class="y">A1</s><s class="y">A2</s><s class="y">B1</s><s class="z">B2</s><s class="">C1</s><s class="">C2</s></div></div></div>
@@ -206,39 +158,32 @@ h3 small{font-size:.84em;font-weight:400;color:var(--mid)}
 </div>
 <div class="doc" lang="es" data-title="Guillermo Goitia Angoña, CV" hidden>
 <header class="hero">
-<div class="id"><h1>Guillermo<br>Goitia Angoña</h1><p class="role">Estudiante de Ingeniería Aeroespacial.<br>Nuevos Proyectos en Onistek.</p></div>
+<div class="id"><h1>Guillermo <br>Goitia Angoña</h1><p class="role">Estudiante de Ingeniería Aeroespacial. <br>Nuevos Proyectos en Onistek.</p></div>
 <div class="contact"><p><a href="mailto:g2004goitia@gmail.com">g2004goitia@gmail.com</a> <span>Madrid</span><br><a href="https://www.linkedin.com/in/guillermo-goitia-ango%C3%B1a-659589122/">linkedin.com/in/guillermo-goitia-angoña-659589122</a> <a href="https://github.com/g2004goitia-collab">github.com/g2004goitia-collab</a></p></div>
-<div class="pic"><picture><source media="screen and (max-width:700px)" srcset="despiece-v.webp"><img src="despiece.webp" width="2400" height="1260" alt="Conjunto mecánico explosionado: engranaje naranja, rodamiento de bolas, rodete de álabes, eje estriado y tuerca"></picture>
-<a class="tag" href="#es-1" style="--x:21.3;--y:75;--mx:36.5;--my:80.5;--ml:15"><span><i>1</i>Experiencia</span></a>
-<a class="tag" href="#es-2" style="--x:31.2;--y:66;--mx:41.5;--my:70.5;--ml:18"><span><i>2</i>Proyectos</span></a>
-<a class="tag" href="#es-3" style="--x:42.6;--y:68;--mx:54.5;--my:59.5;--ml:12"><span><i>3</i>Formación</span></a>
-<a class="tag l" href="#es-4" style="--x:62;--y:43;--mx:50;--my:41;--ml:10"><span><i>4</i>Competencias</span></a>
-<a class="tag l" href="#es-5" style="--x:79.6;--y:30;--mx:69;--my:20.5;--ml:14"><span><i>5</i>Idiomas</span></a>
-</div>
 </header>
 <main class="sheet">
 <p class="lead">Ingeniería Aeroespacial en curso y formación autodidacta en software, aplicadas a la fabricación de piezas mecánicas: lectura de planos, cotización y automatización de procesos.</p>
 <div class="cols">
 <div>
-<section id="es-1"><h2><i class=hot>1</i>Experiencia</h2>
+<section id="es-1"><h2>Experiencia</h2>
 <article><div class="job"><h3>Onistek (Jamaguipa, S.L.)</h3><p class="meta">Bizkaia, enero de 2026 – actualidad</p></div><p class="meta">Desarrollo de Nuevos Proyectos. Piezas mecánicas bajo plano.</p><div class="duo"><p><b>Desarrollo de plataforma interna</b> Sistema único para clientes, ofertas, pedidos, plazos, facturación y cobros, sincronizado con el ERP (Business Central). En uso diario.</p><p><b>Lector de planos con IA</b> Extracción de material, cotas, tolerancias y tratamientos desde PDF, con aviso de datos ausentes y revisión humana antes de pedir precio.</p><p><b>Automatización con agentes</b> Clasificación del correo, registro de peticiones de oferta, facturas TicketBAI y avisos de entregas en riesgo.</p><p><b>Cotización y captación</b> Peticiones de oferta y fichas técnicas a partir de planos de cliente. Apoyo a la captación en España y Europa.</p></div></article>
 <article><div class="job"><h3>USAgroup</h3><p class="meta">Prácticas, junio – julio de 2025</p></div><p class="txt">Ermua (Bizkaia). Primer contacto con procesos de producción industrial.</p></article>
 </section>
-<section id="es-2"><h2><i>2</i>Proyectos</h2>
+<section id="es-2"><h2>Proyectos</h2>
 <article class="star"><div class="job"><h3>StudyFlow</h3><p class="meta">2026 – actualidad</p></div><p class="meta">Plataforma de estudio universitario con agentes de IA, desarrollada en equipo de dos</p><div class="duo"><p><b>Material de estudio</b> Lectura de los documentos de clase, orden según la guía docente, apuntes y ejercicios resueltos.</p><p><b>Profesor particular (LITS)</b> Agente conversacional con acceso al temario, las tareas y el progreso de cada estudiante.</p><p><b>Planificación</b> Calendario, tareas por días y rutinas de estudio automáticas.</p><p><b>Bloc manuscrito</b> Apuntes sincronizados, donde el agente también puede escribir a mano sobre la hoja.</p></div><p class="stack">Supabase (PostgreSQL, pgvector), Edge Functions y agentes en Python.</p></article>
 <article class="minor"><div class="job"><h3>Vellum, IndesIAHack 2026</h3><p class="meta">Noviembre de 2026</p></div><p class="meta">Reto de Técnicas Reunidas, en un equipo de cinco personas</p><p class="txt">Conversión de planos PDF de equipos de proceso en modelos 3D IFC4, con cada dato enlazado a su lugar en el plano: 18 de 20 planos convertidos. Trabajo centrado en el extractor por reglas y el panel web.</p></article>
-<div class="run"><p><b>TabAI.</b> Aplicación web de tablaturas de guitarra con detección automática de notas.</p><p><b><a href="https://github.com/g2004goitia-collab/explica-tema">explica-tema</a>.</b> Skill pública para Claude Code que convierte teoría técnica en versión explicada, con figuras y laboratorios.</p></div>
+<div class="run"><p><b><a href="https://github.com/g2004goitia-collab/explica-tema">explica-tema</a>.</b> Skill pública para Claude Code que convierte teoría técnica en versión explicada, con figuras y laboratorios.</p></div>
 </section>
 </div>
 <div>
-<section id="es-3"><h2><i>3</i>Formación</h2>
+<section id="es-3"><h2>Formación</h2>
 <article><h3>Grado en Ingeniería Aeroespacial</h3><p class="meta">Universidad Alfonso X el Sabio, 2023 – actualidad</p></article><article><h3>Baccalauréat</h3><p class="meta">Liceo Francés de Bilbao, de los 6 a los 18 años</p></article>
 </section>
-<section id="es-4"><h2><i>4</i>Competencias</h2>
+<section id="es-4"><h2>Competencias</h2>
 <article><h3>Ingeniería aeroespacial</h3><dl class="sk"><div><dt>Estructuras</dt> <dd>Elasticidad y resistencia de materiales: vigas, pórticos, flexión y torsión</dd></div><div><dt>Materiales aeronáuticos</dt> <dd>Aleaciones, compuestos, tratamientos térmicos y corrosión</dd></div><div><dt>Termodinámica y fluidos</dt> <dd>Ciclos, transmisión de calor y mecánica de fluidos</dd></div><div><dt>Mecánica</dt> <dd>Cinemática y dinámica, sólido rígido</dd></div><div><dt>Ensayos</dt> <dd>Extensometría en tracción y flexión</dd></div><div><dt>Diseño</dt> <dd>CATIA, FreeCAD paramétrico, planos normalizados, STEP e IFC</dd></div></dl></article>
-<article><h3>Software e IA <small>(autodidacta)</small></h3><dl class="sk"><div><dt>Programación</dt> <dd>Python (NumPy), JavaScript, SQL, Supabase (PostgreSQL), Next.js, FastAPI, Databricks</dd></div><div><dt>IA y automatización</dt> <dd>Claude Code, agentes, extracción estructurada de documentos, MCP, n8n</dd></div><div><dt>Entorno</dt> <dd>Git y GitHub, Linux, Microsoft 365</dd></div></dl></article>
+<article><h3>Software e IA <small>(autodidacta)</small></h3><dl class="sk"><div><dt>Programación</dt> <dd>Python (NumPy), JavaScript, SQL, Next.js, FastAPI, Databricks</dd></div><div><dt>IA y automatización</dt> <dd>Agentes de IA, generación aumentada por recuperación (RAG), extracción estructurada de datos en documentos, revisión humana, automatización de procesos</dd></div><div><dt>Herramientas</dt> <dd>Claude Code, MCP, Supabase (PostgreSQL), Docker, Git y GitHub, Linux, Microsoft 365</dd></div></dl></article>
 </section>
-<section id="es-5"><h2><i>5</i>Idiomas</h2>
+<section id="es-5"><h2>Idiomas</h2>
 <div class="lang"><p><b>Español</b> <span>Nativo</span></p>
 <div><p><b>Francés</b> <span>DALF C1, 2022</span></p><div class="scale" role="img" aria-label="Nivel C1 en la escala de A1 a C2"><s class="y">A1</s><s class="y">A2</s><s class="y">B1</s><s class="y">B2</s><s class="z">C1</s><s class="">C2</s></div></div>
 <div><p><b>Inglés</b> <span>B2 First, 2021</span></p><div class="scale" role="img" aria-label="Nivel B2 en la escala de A1 a C2"><s class="y">A1</s><s class="y">A2</s><s class="y">B1</s><s class="z">B2</s><s class="">C1</s><s class="">C2</s></div></div></div>
@@ -250,39 +195,32 @@ h3 small{font-size:.84em;font-weight:400;color:var(--mid)}
 </div>
 <div class="doc" lang="fr" data-title="Guillermo Goitia Angoña, CV" hidden>
 <header class="hero">
-<div class="id"><h1>Guillermo<br>Goitia Angoña</h1><p class="role">Études d’ingénierie aérospatiale.<br>Nouveaux projets chez Onistek.</p></div>
+<div class="id"><h1>Guillermo <br>Goitia Angoña</h1><p class="role">Études d’ingénierie aérospatiale. <br>Nouveaux projets chez Onistek.</p></div>
 <div class="contact"><p><a href="mailto:g2004goitia@gmail.com">g2004goitia@gmail.com</a> <span>Madrid, Espagne</span><br><a href="https://www.linkedin.com/in/guillermo-goitia-ango%C3%B1a-659589122/">linkedin.com/in/guillermo-goitia-angoña-659589122</a> <a href="https://github.com/g2004goitia-collab">github.com/g2004goitia-collab</a></p></div>
-<div class="pic"><picture><source media="screen and (max-width:700px)" srcset="despiece-v.webp"><img src="despiece.webp" width="2400" height="1260" alt="Ensemble mécanique éclaté : engrenage orange, roulement à billes, roue à aubes, arbre cannelé et écrou"></picture>
-<a class="tag" href="#fr-1" style="--x:21.3;--y:75;--mx:36.5;--my:80.5;--ml:15"><span><i>1</i>Expérience</span></a>
-<a class="tag" href="#fr-2" style="--x:31.2;--y:66;--mx:41.5;--my:70.5;--ml:18"><span><i>2</i>Projets</span></a>
-<a class="tag" href="#fr-3" style="--x:42.6;--y:68;--mx:54.5;--my:59.5;--ml:12"><span><i>3</i>Formation</span></a>
-<a class="tag l" href="#fr-4" style="--x:62;--y:43;--mx:50;--my:41;--ml:10"><span><i>4</i>Compétences</span></a>
-<a class="tag l" href="#fr-5" style="--x:79.6;--y:30;--mx:69;--my:20.5;--ml:14"><span><i>5</i>Langues</span></a>
-</div>
 </header>
 <main class="sheet">
 <p class="lead">Cursus d’ingénierie aérospatiale en cours et formation autodidacte en logiciel, appliqués à la fabrication de pièces mécaniques : lecture de plans, chiffrage et automatisation des processus.</p>
 <div class="cols">
 <div>
-<section id="fr-1"><h2><i class=hot>1</i>Expérience</h2>
+<section id="fr-1"><h2>Expérience</h2>
 <article><div class="job"><h3>Onistek (Jamaguipa, S.L.)</h3><p class="meta">Biscaye, janvier 2026 – aujourd’hui</p></div><p class="meta">Développement de nouveaux projets. Pièces mécaniques sur plan.</p><div class="duo"><p><b>Développement d’une plateforme interne</b> Système unique pour clients, offres, commandes, délais, factures et paiements, synchronisé avec l’ERP (Business Central). Utilisé au quotidien.</p><p><b>Lecteur de plans par IA</b> Extraction des matériaux, cotes, tolérances et traitements depuis un PDF, avec signalement des données manquantes et contrôle humain avant toute demande de prix.</p><p><b>Automatisation par agents</b> Tri des e-mails, enregistrement des demandes de prix, factures TicketBAI et alertes sur les livraisons à risque.</p><p><b>Chiffrage et prospection</b> Demandes de prix et fiches techniques à partir des plans des clients. Appui à la prospection en Espagne et en Europe.</p></div></article>
 <article><div class="job"><h3>USAgroup</h3><p class="meta">Stage, juin – juillet 2025</p></div><p class="txt">Ermua (Biscaye). Premier contact avec les procédés de production industrielle.</p></article>
 </section>
-<section id="fr-2"><h2><i>2</i>Projets</h2>
+<section id="fr-2"><h2>Projets</h2>
 <article class="star"><div class="job"><h3>StudyFlow</h3><p class="meta">2026 – aujourd’hui</p></div><p class="meta">Plateforme d’étude universitaire avec agents d’IA, développée à deux</p><div class="duo"><p><b>Supports d’étude</b> Lecture des documents de cours, classement selon le programme, fiches et exercices corrigés.</p><p><b>Professeur particulier (LITS)</b> Agent conversationnel ayant accès au programme, aux tâches et à la progression.</p><p><b>Planification</b> Calendrier, tâches par jour et routines d’étude automatiques.</p><p><b>Bloc-notes manuscrit</b> Notes synchronisées, où l’agent peut aussi écrire à la main sur la page.</p></div><p class="stack">Supabase (PostgreSQL, pgvector), Edge Functions et agents Python.</p></article>
 <article class="minor"><div class="job"><h3>Vellum, IndesIAHack 2026</h3><p class="meta">Novembre 2026</p></div><p class="meta">Défi de Técnicas Reunidas, équipe de cinq personnes</p><p class="txt">Conversion de plans PDF d’équipements de procédé en modèles 3D IFC4, chaque donnée étant reliée à son emplacement sur le plan : 18 plans convertis sur 20. Travail centré sur l’extracteur de données par règles et le tableau de bord web.</p></article>
-<div class="run"><p><b>TabAI.</b> Application web de tablatures de guitare avec détection automatique des notes.</p><p><b><a href="https://github.com/g2004goitia-collab/explica-tema">explica-tema</a>.</b> Skill publique pour Claude Code qui transforme un cours technique en version expliquée, avec figures et laboratoires interactifs.</p></div>
+<div class="run"><p><b><a href="https://github.com/g2004goitia-collab/explica-tema">explica-tema</a>.</b> Skill publique pour Claude Code qui transforme un cours technique en version expliquée, avec figures et laboratoires interactifs.</p></div>
 </section>
 </div>
 <div>
-<section id="fr-3"><h2><i>3</i>Formation</h2>
+<section id="fr-3"><h2>Formation</h2>
 <article><h3>Grado en ingénierie aérospatiale</h3><p class="meta">Universidad Alfonso X el Sabio, 2023 – aujourd’hui</p></article><article><h3>Baccalauréat français</h3><p class="meta">Lycée français de Bilbao, de 6 à 18 ans</p></article>
 </section>
-<section id="fr-4"><h2><i>4</i>Compétences</h2>
+<section id="fr-4"><h2>Compétences</h2>
 <article><h3>Ingénierie aérospatiale</h3><dl class="sk"><div><dt>Structures</dt> <dd>Élasticité et résistance des matériaux : poutres, portiques, flexion et torsion</dd></div><div><dt>Matériaux aéronautiques</dt> <dd>Alliages, composites, traitements thermiques et corrosion</dd></div><div><dt>Thermodynamique et fluides</dt> <dd>Cycles, transferts de chaleur et mécanique des fluides</dd></div><div><dt>Mécanique</dt> <dd>Cinématique, dynamique et solide rigide</dd></div><div><dt>Essais</dt> <dd>Extensométrie en traction et en flexion</dd></div><div><dt>Conception</dt> <dd>CATIA, FreeCAD paramétrique, plans normalisés, STEP et IFC</dd></div></dl></article>
-<article><h3>Logiciel et IA <small>(autodidacte)</small></h3><dl class="sk"><div><dt>Programmation</dt> <dd>Python (NumPy), JavaScript, SQL, Supabase (PostgreSQL), Next.js, FastAPI, Databricks</dd></div><div><dt>IA et automatisation</dt> <dd>Claude Code, agents, extraction structurée de documents, MCP, n8n</dd></div><div><dt>Outils</dt> <dd>Git et GitHub, Linux, Microsoft 365</dd></div></dl></article>
+<article><h3>Logiciel et IA <small>(autodidacte)</small></h3><dl class="sk"><div><dt>Programmation</dt> <dd>Python (NumPy), JavaScript, SQL, Next.js, FastAPI, Databricks</dd></div><div><dt>IA et automatisation</dt> <dd>Agents d’IA, génération augmentée par récupération (RAG), extraction structurée de données dans les documents, contrôle humain, automatisation des processus</dd></div><div><dt>Outils</dt> <dd>Claude Code, MCP, Supabase (PostgreSQL), Docker, Git et GitHub, Linux, Microsoft 365</dd></div></dl></article>
 </section>
-<section id="fr-5"><h2><i>5</i>Langues</h2>
+<section id="fr-5"><h2>Langues</h2>
 <div class="lang"><p><b>Espagnol</b> <span>Langue maternelle</span></p>
 <div><p><b>Français</b> <span>DALF C1, 2022</span></p><div class="scale" role="img" aria-label="Niveau C1 sur l’échelle de A1 à C2"><s class="y">A1</s><s class="y">A2</s><s class="y">B1</s><s class="y">B2</s><s class="z">C1</s><s class="">C2</s></div></div>
 <div><p><b>Anglais</b> <span>B2 First, 2021</span></p><div class="scale" role="img" aria-label="Niveau B2 sur l’échelle de A1 à C2"><s class="y">A1</s><s class="y">A2</s><s class="y">B1</s><s class="z">B2</s><s class="">C1</s><s class="">C2</s></div></div></div>

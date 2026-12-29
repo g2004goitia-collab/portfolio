@@ -24,7 +24,7 @@ T['en']=dict(
  exp='Public Claude Code skill that turns technical theory into an explained version, with figures and interactive labs.',
  edu=[("Bachelor’s Degree in Aerospace Engineering",'Universidad Alfonso X el Sabio, 2023 – present'),('French Baccalauréat','Lycée Français de Bilbao, ages 6 to 18')],
  aero=('Aerospace engineering',[('Structures','Elasticity and strength of materials: beams, frames, bending and torsion'),('Aeronautical materials','Alloys, composites, heat treatment and corrosion'),('Thermodynamics and fluids','Cycles, heat transfer and fluid mechanics'),('Mechanics','Kinematics, dynamics and rigid bodies'),('Testing','Strain gauges in tension and bending'),('Design','CATIA, parametric FreeCAD, standardised drawings, STEP and IFC')]),
- soft=('Software and AI','self-taught',[('Programming','Python (NumPy), JavaScript, SQL, Supabase (PostgreSQL), Next.js, FastAPI, Databricks'),('AI and automation','Claude Code, agents, structured document extraction, MCP, n8n'),('Tools','Git and GitHub, Linux, Microsoft 365')]),
+ soft=('Software and AI','self-taught',[('Programming','Python (NumPy), JavaScript, SQL, Next.js, FastAPI, Databricks'),('AI and automation','AI agents, retrieval-augmented generation (RAG), structured data extraction from documents, human review, process automation'),('Tools','Claude Code, MCP, Supabase (PostgreSQL), Docker, Git and GitHub, Linux, Microsoft 365')]),
  lang=[('Spanish','Native'),('French','DALF C1, 2022'),('English','B2 First, 2021')], esc='Level {} on the A1 to C2 scale',
  bal=('Club basketball','Club Loyola Indautxu, 2018 – 2022.'))
 T['es']=dict(
@@ -50,7 +50,7 @@ T['es']=dict(
  exp='Skill pública para Claude Code que convierte teoría técnica en versión explicada, con figuras y laboratorios.',
  edu=[('Grado en Ingeniería Aeroespacial','Universidad Alfonso X el Sabio, 2023 – actualidad'),('Baccalauréat','Liceo Francés de Bilbao, de los 6 a los 18 años')],
  aero=('Ingeniería aeroespacial',[('Estructuras','Elasticidad y resistencia de materiales: vigas, pórticos, flexión y torsión'),('Materiales aeronáuticos','Aleaciones, compuestos, tratamientos térmicos y corrosión'),('Termodinámica y fluidos','Ciclos, transmisión de calor y mecánica de fluidos'),('Mecánica','Cinemática y dinámica, sólido rígido'),('Ensayos','Extensometría en tracción y flexión'),('Diseño','CATIA, FreeCAD paramétrico, planos normalizados, STEP e IFC')]),
- soft=('Software e IA','autodidacta',[('Programación','Python (NumPy), JavaScript, SQL, Supabase (PostgreSQL), Next.js, FastAPI, Databricks'),('IA y automatización','Claude Code, agentes, extracción estructurada de documentos, MCP, n8n'),('Entorno','Git y GitHub, Linux, Microsoft 365')]),
+ soft=('Software e IA','autodidacta',[('Programación','Python (NumPy), JavaScript, SQL, Next.js, FastAPI, Databricks'),('IA y automatización','Agentes de IA, generación aumentada por recuperación (RAG), extracción estructurada de datos en documentos, revisión humana, automatización de procesos'),('Herramientas','Claude Code, MCP, Supabase (PostgreSQL), Docker, Git y GitHub, Linux, Microsoft 365')]),
  lang=[('Español','Nativo'),('Francés','DALF C1, 2022'),('Inglés','B2 First, 2021')], esc='Nivel {} en la escala de A1 a C2',
  bal=('Baloncesto federado','Club Loyola Indautxu, 2018 – 2022.'))
 T['fr']=dict(
@@ -76,6 +76,6 @@ T['fr']=dict(
  exp='Skill publique pour Claude Code qui transforme un cours technique en version expliquée, avec figures et laboratoires interactifs.',
  edu=[('Grado en ingénierie aérospatiale','Universidad Alfonso X el Sabio, 2023 – aujourd’hui'),('Baccalauréat français','Lycée français de Bilbao, de 6 à 18 ans')],
  aero=('Ingénierie aérospatiale',[('Structures','Élasticité et résistance des matériaux : poutres, portiques, flexion et torsion'),('Matériaux aéronautiques','Alliages, composites, traitements thermiques et corrosion'),('Thermodynamique et fluides','Cycles, transferts de chaleur et mécanique des fluides'),('Mécanique','Cinématique, dynamique et solide rigide'),('Essais','Extensométrie en traction et en flexion'),('Conception','CATIA, FreeCAD paramétrique, plans normalisés, STEP et IFC')]),
- soft=('Logiciel et IA','autodidacte',[('Programmation','Python (NumPy), JavaScript, SQL, Supabase (PostgreSQL), Next.js, FastAPI, Databricks'),('IA et automatisation','Claude Code, agents, extraction structurée de documents, MCP, n8n'),('Outils','Git et GitHub, Linux, Microsoft 365')]),
+ soft=('Logiciel et IA','autodidacte',[('Programmation','Python (NumPy), JavaScript, SQL, Next.js, FastAPI, Databricks'),('IA et automatisation','Agents d’IA, génération augmentée par récupération (RAG), extraction structurée de données dans les documents, contrôle humain, automatisation des processus'),('Outils','Claude Code, MCP, Supabase (PostgreSQL), Docker, Git et GitHub, Linux, Microsoft 365')]),
  lang=[('Espagnol','Langue maternelle'),('Français','DALF C1, 2022'),('Anglais','B2 First, 2021')], esc='Niveau {} sur l’échelle de A1 à C2',
  bal=('Basket-ball en club','Club Loyola Indautxu, 2018 – 2022.'))

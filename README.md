@@ -2,7 +2,7 @@
 
 Portfolio and CV in English, Spanish and French.
 
-The home page is a mechanical assembly in live 3D: it comes apart on load, each part leads to a section, and it goes back together at the end. Several sections move or can be tried: a drawing that is read field by field, StudyFlow at work, a vessel that goes from drawing to 3D and a small figure for each skill. A one-page CV is available [on screen](https://g2004goitia-collab.github.io/portfolio/cv.html) and in PDF.
+The home page opens with the essentials in text. Further down, each block has its own movement, always tied to what it shows. A gear in live 3D sits next to its drawing, and a small mechanical assembly closes the page. Several sections move or can be tried: a drawing that is read field by field, StudyFlow at work, a vessel that goes from drawing to 3D and a small figure for each skill. A one-page CV is available [on screen](https://g2004goitia-collab.github.io/portfolio/cv.html) and in PDF.
 
 | Language | PDF |
 | --- | --- |
@@ -20,7 +20,7 @@ Website: https://g2004goitia-collab.github.io/portfolio/ · [LinkedIn](https://w
 | `generar_web.py` | Builds `index.html`, the home page |
 | `web/escena.js` | 3D scene (three.js): materials, studio lighting, camera positions |
 | `web/pagina.js` | Languages, the drawing reader, and the link between scroll and scene |
-| `web/vida.js` | Animations of each section (parts, manufacturing route, vessel, strings, skill figures). Loaded as is, no build |
+| `web/vida.js` | Animations of each section (parts, manufacturing route, StudyFlow window, vessel, skill figures). Loaded as is, no build |
 | `web/portada.css` | Home page styles |
 | `fotos/` | Photos. Onistek parts and logo: Onistek. Factory: USA Group. University logo: UAX |
 | `web/conjunto.glb`, `web/ao.webp` | Model of the parts and its baked ambient occlusion |
@@ -32,4 +32,4 @@ Website: https://g2004goitia-collab.github.io/portfolio/ · [LinkedIn](https://w
 | `render/glb.py` | STL to GLB with baked ambient occlusion (Blender) |
 | `render/escena.py` | Studio scene and still render (Blender, Cycles) |
 
-Without WebGL, or with JavaScript turned off, the home page shows the still render instead of the live scene.
+Without WebGL, or with JavaScript turned off, the page keeps all its text and leaves out the 3D parts.

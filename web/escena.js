@@ -15,13 +15,7 @@ function tornea(g){const p=g.attributes.position,n=g.attributes.normal,t=new Flo
 const foco=k=>{const i=N.indexOf(k);return Object.fromEntries(N.map((n,j)=>[n,DESP[n]+(j<i?-900:j>i?900:0)]))};
 // az/el = desde dónde mira la cámara; w/h = mm que deben caber en el hueco; D = distancia
 const EST={
- inicio:{x:DESP,t:[290,0,70],dz:-17,az:50,el:23,w:640,h:336,D:2100,s:0},
- inicioV:{x:DESP,t:[285,0,62],dz:0,az:25,el:50,w:476,h:600,D:2300,s:0},
  gear:{x:foco('gear'),t:[12,0,AX],dz:-8,az:38,el:16,w:190,h:176,D:1100,s:4},
- bearing:{x:foco('bearing'),t:[113,0,AX],dz:-6,az:128,el:18,w:122,h:122,D:900,s:30},
- wheel:{x:foco('wheel'),t:[198,0,AX],dz:-8,az:24,el:20,w:190,h:180,D:1100,s:2},
- shaft:{x:foco('shaft'),t:[396,0,AX],dz:-6,az:78,el:15,w:262,h:92,D:1300,s:46},
- nut:{x:foco('nut'),t:[560,0,AX],dz:-4,az:42,el:24,w:98,h:92,D:800,s:50},
  fin:{x:MONT,t:[272,0,AX],dz:-10,az:52,el:20,w:320,h:214,D:1500,s:6}};
 function entorno(rend){
   const s=new Scene(), P=(p,t,sx,sy,k,c=[1,1,1])=>{const m=new Mesh(new PlaneGeometry(sx,sy),new MeshBasicMaterial({color:new Color().setRGB(c[0]*k,c[1]*k,c[2]*k),side:DoubleSide}));m.position.set(...p);m.up.set(0,0,1);m.lookAt(...t);s.add(m)};
@@ -46,8 +40,8 @@ export async function montar({lienzo,quieto,url}){
   let W=0,H=0,R=0;const dir=new Vector3();
   const api={G,perdido:false,
    talla(w,h,dpr){if(w===W&&h===H&&dpr===R)return;W=w;H=h;R=dpr;rend.setPixelRatio(dpr);rend.setSize(w,h,false);cam.aspect=w/h},
-   // a→b según t; ra/rb = huecos en pantalla {x,y,w,h}; m = avance del montaje final; ab = apertura inicial 0..1
-   pinta(a,b,t,ra,rb,m,ab){
+   // a→b según t; ra/rb = huecos en pantalla {x,y,w,h}; m = avance del montaje final
+   pinta(a,b,t,ra,rb,m){
      const A=EST[a],B=EST[b],k=quieto?(t>.5?1:0):smoothstep(t,0,1),L=(p,q)=>lerp(p,q,k);
      const px=L(Math.min(ra.w/A.w,ra.h/A.h),Math.min(rb.w/B.w,rb.h/B.h)),D=L(A.D,B.D),az=L(A.az,B.az)*RAD,el=L(A.el,B.el)*RAD;
      const cx=L(ra.x+ra.w/2,rb.x+rb.w/2),cy=L(ra.y+ra.h/2,rb.y+rb.h/2);
@@ -57,7 +51,7 @@ export async function montar({lienzo,quieto,url}){
      cam.fov=2*Math.atan(H/px/2/D)/RAD;cam.setViewOffset(W,H,W/2-cx,H/2-cy,W,H);
      const s=L(Math.max(A.w,A.h),Math.max(B.w,B.h))*.8+95,sc=luz.shadow.camera;sc.left=sc.bottom=-s;sc.right=sc.top=s;sc.near=100;sc.far=2400;sc.updateProjectionMatrix();
      luz.target.position.set(tx,0,40);luz.position.set(tx-190,330,980);const zs=L(A.s,B.s);suelo.position.set(tx,0,zs);suelo.scale.setScalar(s*1.9);
-     N.forEach((n,i)=>{const g=G[n];let xa=lerp(MONT[n],A.x[n],a.startsWith('inicio')?ab:1),xb=B.x[n];
+     N.forEach((n,i)=>{const g=G[n];let xa=A.x[n],xb=B.x[n];
        if(b==='fin'){const o={shaft:0,wheel:.12,bearing:.24,gear:.36,nut:.5}[n];xb=lerp(DESP[n]+(DESP[n]-MONT[n])*.25,MONT[n],smoothstep(m,o,o+.5))}
        if(a==='fin'){const o={shaft:0,wheel:.12,bearing:.24,gear:.36,nut:.5}[n];xa=lerp(DESP[n]+(DESP[n]-MONT[n])*.25,MONT[n],smoothstep(m,o,o+.5))}
        g.p.position.x=L(xa,xb);g.q.rotation.z=(ROT[n]+90)*RAD+g.giro});
